@@ -486,6 +486,7 @@ cash_count
     bcs .r
     lda #5
 .r
+    cmp #0                  ; for the caller: Z if there's nothing to cash in
     rts
 
     SUBROUTINE
