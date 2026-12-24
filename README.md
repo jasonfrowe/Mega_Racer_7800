@@ -44,7 +44,10 @@ On the title, Left and Right choose the track, any of the six, and Up and Down t
 
 After the flag the cars keep going round. Press a button for the results.
 
-High scores, lap records and the level are kept on a **SaveKey** or AtariVox in the second port. Without
+A track's record is the quickest race you've won there. Button 2 on the title shows the scores and records, and button 2 again
+clears the records, if you say so.
+
+High scores, track records and the level are kept on a **SaveKey** or AtariVox in the second port. Without
 one, they last until the console is switched off.
 
 ## What it needs

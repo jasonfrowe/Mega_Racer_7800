@@ -1,11 +1,11 @@
 ; ===========================================================================
 ; What's kept on a SaveKey, or an AtariVox, in the second port: the high scores,
-; the lap records and the level. Without one they last until the power goes off.
+; the track records and the level. Without one they last until the power goes off.
 ;
-; 53 bytes at SV_ADDR, inside one 64-byte page of the EEPROM: "MR", the scores,
+; 53 bytes at SV_ADDR, inside one 64-byte page of the EEPROM: "M2", the scores,
 ; the records, a spare byte, the level, and a checksum. (Cosmic Arc II has
-; $7400-$79FF, Sheepdog 7800 $7A00-$7A3F.) The spare was the tracks reached, when
-; they had to be won: it's 6, all of them, so that an older version takes it too.
+; $7400-$79FF, Sheepdog 7800 $7A00-$7A3F.) "MR" is an older version's: the spare byte was
+; the tracks reached, and its records were laps, not races, so they aren't used.
 ;
 ;   save_init   at the start: what was kept, or else what the game comes with
 ;   save_store  keeps it: 2 or 3 frames. Only between screens
@@ -14,7 +14,7 @@
 SV_ADDR = $7A40
 SV_LEN  = 53
 SV_HS   = 36                ; hs_score, hs_name, hs_wins, as they are in RAM
-SV_BEST = 12                ; best_l, best_h
+SV_REC  = 12                ; rec_l, rec_h
 
     include "i2c7800.inc"   ; Alex Herbert's AtariVox driver, for the 7800 by Mike Saarna
 
@@ -60,25 +60,38 @@ save_init
     cmp #"M"
     bne .r
     lda sv_buf+1
+    cmp #"2"
+    beq .ours
     cmp #"R"
     bne .r
+.ours
     jsr sv_sum
     cmp sv_buf+SV_LEN-1
     bne .r
-    ldy sv_buf+3+SV_HS+SV_BEST
+    ldy sv_buf+3+SV_HS+SV_REC
     cpy #3
     bcs .r
     sty level
+    lda sv_buf+1
+    cmp #"2"
+    beq .new
+    ldx #SV_REC-1
+    lda #0
+.old
+    sta sv_buf+2+SV_HS,x
+    dex
+    bpl .old
+.new
     ldx #SV_HS-1
 .s
     lda sv_buf+2,x
     sta hs_score,x
     dex
     bpl .s
-    ldx #SV_BEST-1
+    ldx #SV_REC-1
 .b
     lda sv_buf+2+SV_HS,x
-    sta best_l,x
+    sta rec_l,x
     dex
     bpl .b
 .r
@@ -97,7 +110,7 @@ hs0_w .byte 6,5,4,3,2,1
 save_store
     lda #"M"
     sta sv_buf
-    lda #"R"
+    lda #"2"
     sta sv_buf+1
     ldx #SV_HS-1
 .s
@@ -105,16 +118,16 @@ save_store
     sta sv_buf+2,x
     dex
     bpl .s
-    ldx #SV_BEST-1
+    ldx #SV_REC-1
 .b
-    lda best_l,x
+    lda rec_l,x
     sta sv_buf+2+SV_HS,x
     dex
     bpl .b
     lda #NTRACKS
-    sta sv_buf+2+SV_HS+SV_BEST
+    sta sv_buf+2+SV_HS+SV_REC
     lda level
-    sta sv_buf+3+SV_HS+SV_BEST
+    sta sv_buf+3+SV_HS+SV_REC
     jsr sv_sum
     sta sv_buf+SV_LEN-1
     jsr sk_addr

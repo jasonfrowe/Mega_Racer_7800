@@ -370,6 +370,9 @@ title_step
     jmp race_start
 .nf
     lda joyhit
+    and #J_B2               ; the scores, now
+    bne .scores
+    lda joyhit
     and #J_LEFT|J_RIGHT|J_UP|J_DOWN
     beq .r
     tay
@@ -412,6 +415,7 @@ title_step
     lda st_t+1              ; 25 seconds, then the scores
     cmp #6
     bcc .x
+.scores
     lda #$FF
     sta hs_place
     jsr text_bank

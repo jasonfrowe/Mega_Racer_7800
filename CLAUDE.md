@@ -15,7 +15,7 @@ python3 tests/race.py                           AI races on all six tracks, head
 python3 tests/flow.py OUT                       every screen, headless, with pictures in OUT (12 s)
 python3 tests/oil.py                            race starts: the oil always leaves a way past (20 s)
 python3 tests/garage.py                         what each step of each upgrade does to the car (15 s)
-python3 tests/save.py                           the SaveKey, over five runs of the emulator (15 s)
+python3 tests/save.py                           the SaveKey, over a dozen runs of the emulator (25 s)
 .venv/bin/python tools/make_gif.py               film docs/mega_racer.gif, for the README and the forums (10 s)
 .venv/bin/python tools/make_manual.py            the manual's pictures and PDF (25 s); --pdf after a change to its text only
 tests/run.sh SCRIPT OUT [SECONDS]               any script for tools/emu/play.lua, headless
@@ -56,5 +56,5 @@ terminal hangs: give the emulator `< /dev/null`.
 - A picture in the world is one strip of 16 lines, or two with `draw_tall`. `tools/sprites.py` checks.
 - The physics' numbers are the original's in other units (`docs/ENGINE.md`). If the driving feels wrong, compare with its
   `src/car.c`.
-- Call `save_store` only between screens: it takes 2 or 3 frames. If what's saved changes shape, change the "MR" too.
+- Call `save_store` only between screens: it takes 2 or 3 frames. If what's saved changes shape, change the "M2" too.
 - In public files, link the cartridge as https://github.com/jasonfrowe/Atari_AstroCart_v4.

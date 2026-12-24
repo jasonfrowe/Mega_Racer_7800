@@ -241,8 +241,8 @@ eng_f       ds 1    ; the engine's note, for the NMI
 eng_v       ds 1
 eng_c       ds 1
 digits      ds 5
-best_l      ds 6    ; lap records
-best_h      ds 6
+rec_l       ds 6    ; track records: the quickest races won
+rec_h       ds 6
 rl          ds 1    ; rubber banding scratch
 sv_buf      ds 53   ; what goes to the SaveKey (save.asm)
 VARS2_END = .

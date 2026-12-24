@@ -176,26 +176,26 @@ result_enter
     asl
 .l2
     jsr points
-    ; a record?
+    ; a record? The quickest race that's been won here
     lda #0
     sta record
+    lda r_place
+    cmp #1
+    bne .nr
     ldx track
-    lda r_bestl
-    ora r_besth
-    beq .nr
-    lda best_l,x
-    ora best_h,x
+    lda rec_l,x
+    ora rec_h,x
     beq .rec
-    lda r_bestl
-    cmp best_l,x
-    lda r_besth
-    sbc best_h,x
+    lda r_timel
+    cmp rec_l,x
+    lda r_timeh
+    sbc rec_h,x
     bcs .nr
 .rec
-    lda r_bestl
-    sta best_l,x
-    lda r_besth
-    sta best_h,x
+    lda r_timel
+    sta rec_l,x
+    lda r_timeh
+    sta rec_h,x
     inc record
     lda #50
     jsr points
@@ -257,11 +257,25 @@ result_enter
     lda r_besth
     sta t1
     jsr time
-    lda record
-    beq .nrec
-    INK INK2
     MAT 18,8
+    lda record
+    beq .orec
+    INK INK2
     TXT s_record
+    jmp .nrec
+.orec
+    ldx track               ; the time to beat
+    lda rec_l,x
+    ora rec_h,x
+    beq .nrec
+    TXT s_rec
+    MAT 18,23
+    ldx track
+    lda rec_l,x
+    sta t0
+    lda rec_h,x
+    sta t1
+    jsr time
 .nrec
     INK INK1
     MAT 20,8
@@ -304,6 +318,7 @@ dr_lo .byte <d0,<d1,<d2,<d3
 dr_hi .byte >d0,>d1,>d2,>d3
 s_racing .byte "RACING",0
 s_best  .byte "BEST LAP",0
+s_rec   .byte "RECORD",0
 s_record .byte "TRACK RECORD!  +500",0
 s_prize .byte "PRIZE",0
 s_score .byte "SCORE",0
@@ -379,13 +394,13 @@ shop_enter
     jsr track_name
     INK INK1
     MAT 24,4
-    TXT s_best
+    TXT s_rec
     INK INK2
     MAT 24,14
     ldx track
-    lda best_l,x
+    lda rec_l,x
     sta t0
-    lda best_h,x
+    lda rec_h,x
     sta t1
     ora t0
     beq .none
@@ -942,9 +957,9 @@ scores_enter
     lda hst_hi,x
     adc #0
     sta dst+1
-    lda best_l,x
+    lda rec_l,x
     sta t0
-    lda best_h,x
+    lda rec_h,x
     sta t1
     ora t0
     beq .none
@@ -960,8 +975,42 @@ scores_enter
     beq .done
     jmp .s
 .done
+    lda #0
+    sta cursor              ; 1: asking whether to clear them
+    jsr scores_foot
     jmp show
 
+; scores_foot: the last line: how to clear the records, if there are any
+    SUBROUTINE
+scores_foot
+    INK INK1
+    MAT 24,5
+    lda cursor
+    bne .ask
+    jsr any_record
+    beq .r
+    TXT s_clear
+.r
+    rts
+.ask
+    INK INK2
+    TXT s_sure
+    rts
+
+; any_record: Z if there are none
+    SUBROUTINE
+any_record
+    ldx #11
+    lda #0
+.l
+    ora rec_l,x
+    dex
+    bpl .l
+    cmp #0
+    rts
+
+s_clear .byte "BUTTON 2: CLEAR TRACK RECORDS ",0
+s_sure  .byte "CLEAR THEM?  UP: YES  FIRE: NO",0
 s_drivers .byte "BEST DRIVERS",0
 s_records .byte "TRACK RECORDS",0
 s_wonw  .byte " WON",0
@@ -993,9 +1042,44 @@ SR SET SR+1
 
     SUBROUTINE
 scores_step
+    lda cursor
+    bne .asked
+    lda joyhit
+    and #J_B2
+    beq .nb2
+    jsr any_record
+    beq .nb2
+    inc cursor
+.foot
+    lda #0                  ; and time to think
+    sta st_t
+    sta st_t+1
+    jsr scores_foot
+    lda #SFX_MOVE
+    jmp sfx
+.asked
+    lda joyhit
+    and #J_B1
+    beq .nb1
+    dec cursor
+    beq .foot
+.nb1
+    lda joyhit
+    and #J_UP
+    beq .time
+    ldx #11
+    lda #0
+.z
+    sta rec_l,x
+    dex
+    bpl .z
+    jsr save_store
+    jmp scores_enter
+.nb2
     lda joyhit
     and #J_B1
     bne .go
+.time
     lda st_t+1
     cmp #3
     bcs .go

@@ -81,8 +81,8 @@ def career():
 
 
 def table():
-    laps = [540, 868, 538, 886, 660, 896]
-    s = Scene(2).poke("best_l", *[v & 255 for v in laps]).poke("best_h", *[v >> 8 for v in laps])
+    races = [2443, 4081, 2482, 4163, 3124, 4240]
+    s = Scene(2).poke("rec_l", *[v & 255 for v in races]).poke("rec_h", *[v >> 8 for v in races])
     return s.tap("P1 Right").tap("P1 Left").wait(110).shot("title").wait(60 * 26).shot("scores")
 
 
