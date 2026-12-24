@@ -15,6 +15,7 @@ python3 tests/race.py                           AI races on all six tracks, head
 python3 tests/flow.py OUT                       every screen, headless, with pictures in OUT (12 s)
 python3 tests/save.py                           the SaveKey, over five runs of the emulator (15 s)
 .venv/bin/python tools/make_gif.py               film docs/mega_racer.gif, for the README and the forums (10 s)
+.venv/bin/python tools/make_manual.py            the manual's pictures and PDF (25 s); --pdf after a change to its text only
 tests/run.sh SCRIPT OUT [SECONDS]               any script for tools/emu/play.lua, headless
 ```
 
@@ -38,6 +39,7 @@ terminal hangs: give the emulator `< /dev/null`.
 | `src/save.asm` | what's kept on a SaveKey |
 | `src/sound.asm` | the music player (from Super Mega Pinball 7800) and effects |
 | `src/gen/` | made by the tools, and committed so that a build needs no numpy |
+| `docs/manual/manual.html` | the manual. When the game's rules change, change it too |
 | `web/game.json` | the browser version's page (js7800_astrocart's `player/README.md`); a push to main puts it on GitHub Pages |
 | `tools/track_specs.py` | the tracks and their looks, as in the original |
 

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mega Racer 7800: Game Manual</title>
+<!-- A 16-page 5 x 7 inch booklet, from RP Mega Racer's. tools/make_manual.py makes its pictures and the PDF. -->
+<style>
+:root {
+  --page-w: 5in; --page-h: 7in; --base: 8.6pt; --pad: 0.34in 0.36in 0.38in;
+  --ink: #14161f; --paper: #fdfcf8; --muted: #555a68;
+  --scope: #0b0f2a; --phos: #e03a2c; --glow: #ffd84a; --cyan: #2f78e0;
+  --gold: #f2b01e; --red: #d93c4a; --deep: #16205a;
+}
+@page { size: 5in 7in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #555; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: var(--base); line-height: 1.31; color: var(--ink); }
+.page {
+  width: var(--page-w); height: var(--page-h); padding: var(--pad);
+  background: var(--paper); position: relative; overflow: hidden;
+  page-break-after: always; break-after: page; margin: 0 auto;
+}
+@media screen { .page { margin: 0.25in auto; box-shadow: 0 2px 14px rgba(0,0,0,.45); } }
+.folio {
+  position: absolute; bottom: 0.15in; left: 0; right: 0; text-align: center;
+  font-family: Futura, "Avenir Next", sans-serif; font-size: 0.8em;
+  color: var(--muted); letter-spacing: .1em;
+}
+
+h1, h2, h3 { font-family: Futura, "Avenir Next", "Helvetica Neue", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 0; }
+h2 { font-size: 1.44em; line-height: 1.1; margin-bottom: 0.14em; color: var(--deep); }
+h2 + .stripes { margin-bottom: 0.7em; }
+h3 { font-size: 0.98em; margin: 0.72em 0 0.22em; letter-spacing: .07em; color: var(--deep); }
+.stripes { height: 0.46em; display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 0.09em; width: 100%; }
+.stripes i { display: block; }
+.stripes i:nth-child(1) { background: var(--phos); }
+.stripes i:nth-child(2) { background: var(--cyan); }
+.stripes i:nth-child(3) { background: var(--gold); }
+
+p { margin: 0 0 0.48em; }
+ul, ol { margin: 0 0 0.50em; padding-left: 1.15em; }
+li { margin-bottom: 0.20em; }
+b, strong { font-weight: 700; }
+code { font-family: Menlo, Consolas, monospace; font-size: 0.88em; background: #ebecf3; padding: 0.05em 0.25em; border-radius: 0.18em; }
+
+.shot { display: block; width: 100%; image-rendering: pixelated; border: 0.08em solid #141a3c; border-radius: 0.12em; background: #000; }
+.shot.sm { width: 80%; margin: 0 auto; }
+.cap { font-size: 0.79em; color: var(--muted); margin: 0.20em 0 0.54em; text-align: center; }
+.note { border-left: 0.3em solid var(--gold); padding: 0.32em 0.56em; background: #faf4dc; margin: 0.45em 0; font-size: 0.93em; }
+.warn { border-left: 0.3em solid var(--red); padding: 0.32em 0.56em; background: #fae6e8; margin: 0.45em 0; font-size: 0.93em; }
+.tip { border-left: 0.3em solid var(--phos); padding: 0.32em 0.56em; background: #e7effc; margin: 0.45em 0; font-size: 0.93em; }
+
+table { border-collapse: collapse; width: 100%; margin: 0.22em 0 0.52em; font-size: 0.91em; }
+td, th { padding: 0.18em 0.26em; vertical-align: middle; text-align: left; border-bottom: 0.06em solid #d6d6de; }
+th { font-family: Futura, "Avenir Next", sans-serif; text-transform: uppercase; font-size: 0.79em; letter-spacing: .07em; color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; align-items: start; }
+
+/* Cover */
+.cover { background: var(--scope); color: #fff; padding: 0; }
+.cover .band {
+  background: #000; color: #cfd9ff; font-family: Futura, "Avenir Next", sans-serif;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .22em; font-size: 0.86em;
+  padding: 0.62em 0 0.52em; text-align: center;
+}
+.cover .band + .stripes { height: 0.62em; gap: 0; }
+.cover .title-block { text-align: center; padding: 1.05em 0.4in 0.45em; }
+.cover .title-main {
+  font-family: Futura, "Avenir Next", sans-serif; font-weight: 800; font-size: 3.5em;
+  letter-spacing: .22em; line-height: 1.04; color: var(--glow);
+  text-shadow: 0 3px 0 #14542b, 0 0 22px rgba(120,240,156,.45);
+}
+.cover .title-sub {
+  font-family: Futura, "Avenir Next", sans-serif; font-weight: 700; font-size: 0.95em;
+  letter-spacing: .28em; text-transform: uppercase; color: var(--cyan);
+  margin-top: 0.35em;
+}
+.cover .tagline {
+  text-align: center; font-size: 0.88em; color: #cdd5f0; margin: 0.45em 0.45in 0.85em;
+  font-style: italic;
+}
+.cover .art { display: block; width: 100%; image-rendering: pixelated; border-top: 2px solid #2f78e0; border-bottom: 2px solid #2f78e0; }
+.cover .foot {
+  position: absolute; bottom: 0; left: 0; right: 0; background: #000; text-align: center;
+  padding: 0.6em 0 0.65em; font-family: Futura, "Avenir Next", sans-serif;
+  font-size: 0.78em; letter-spacing: .12em; text-transform: uppercase; color: #d5dbf2;
+}
+.cover .foot b { color: var(--gold); }
+
+/* TOC */
+.toc { list-style: none; padding: 0; margin: 0.2em 0 0; }
+.toc li { display: flex; align-items: baseline; margin-bottom: 0.36em; font-size: 0.96em; }
+.toc li span:first-child { font-family: Futura, "Avenir Next", sans-serif; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+.toc li .dots { flex: 1; border-bottom: 0.1em dotted #9aa59f; margin: 0 0.4em; transform: translateY(-0.22em); }
+
+/* Controls */
+.keys { display: grid; grid-template-columns: 8.2em 1fr; gap: 0.32em 0.55em; align-items: center; margin: 0.35em 0 0.55em; }
+.key {
+  background: var(--deep); color: #fff; font-family: Futura, "Avenir Next", sans-serif;
+  font-weight: 700; text-transform: uppercase; font-size: 0.74em; letter-spacing: .04em;
+  text-align: center; padding: 0.30em 0.25em; border-radius: 0.28em;
+}
+.key.a { background: #238a49; }
+.key.b { background: var(--red); }
+.key.c { background: #1f5fc0; }
+.key.st { background: #444e4a; }
+
+/* HUD callouts */
+.hud { position: relative; margin: 0.28em 0 1.45em; }
+.hud img { width: 100%; display: block; image-rendering: pixelated; border: 0.08em solid #141a3c; }
+.hud .tag {
+  position: absolute; top: 100%; transform: translateX(-50%); margin-top: 0.14em;
+  width: 1.36em; height: 1.36em; border-radius: 50%; background: var(--gold); color: #000;
+  font-family: Futura, "Avenir Next", sans-serif; font-weight: 700; font-size: 0.80em;
+  text-align: center; line-height: 1.36em; border: 0.08em solid #222;
+}
+.hud .tag.top { background: var(--cyan); color: #04151c; }
+.legend { display: grid; grid-template-columns: 1.55em 1fr; gap: 0.20em 0.38em; font-size: 0.89em; }
+.legend .n {
+  width: 1.36em; height: 1.36em; border-radius: 50%; background: var(--gold); color: #000;
+  font-family: Futura, "Avenir Next", sans-serif; font-weight: 700; font-size: 0.80em;
+  text-align: center; line-height: 1.36em; border: 0.08em solid #222;
+}
+.legend .n.top { background: var(--cyan); color: #04151c; }
+
+/* Sprite Dossiers */
+.foe { display: grid; grid-template-columns: 4.9em 1fr; gap: 0.55em; align-items: center; padding: 0.36em 0; border-bottom: 0.06em solid #d6d6de; }
+.foe:last-of-type { border-bottom: 0; }
+.foe .pic {
+  background: #5b5e6c; border-radius: 0.26em; height: 3.1em;
+  display: flex; align-items: center; justify-content: center; padding: 0.3em;
+  border: 0.06em solid #2c3a7a;
+}
+.foe .pic img { max-width: 100%; max-height: 100%; image-rendering: pixelated; }
+.foe h3 { margin: 0 0 0.08em; font-size: 0.93em; }
+.foe p { margin: 0; font-size: 0.89em; line-height: 1.25; }
+
+/* Ruled notes */
+.lines { margin-top: 0.45em; }
+.lines div { border-bottom: 0.06em solid #c0cbc4; height: 1.72em; }
+
+/* Back Cover */
+.back { background: var(--scope); color: #eceffc; }
+.back h2 { color: var(--glow); }
+.back .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.44em; margin: 0.52em 0 0.72em; }
+.back .grid4 img { width: 100%; image-rendering: pixelated; display: block; border: 0.08em solid #000; }
+.back p { color: #cfd6ee; }
+.back li { color: #dfe4f6; }
+.back .small { font-size: 0.79em; color: #929bc0; margin-top: 0.95em; }
+
+.cover .logo { display: block; width: 86%; margin: 1.5em auto 1em; image-rendering: pixelated; }
+.back .logo { display: block; width: 50%; margin: 0 auto 0.6em; image-rendering: pixelated; }
+.track { display: grid; grid-template-columns: 2.15in 1fr; gap: 0.7em; padding: 0.45em 0; border-bottom: 0.06em solid #d6d6de; align-items: center; }
+.track:last-of-type { border-bottom: 0; }
+.track img { width: 100%; image-rendering: pixelated; border: 0.08em solid #141a3c; }
+.track h3 { margin: 0 0 0.15em; } .track p { margin: 0 0 0.25em; font-size: 0.92em; }
+.track .facts { font-size: 0.8em; color: var(--muted); }
+.shot { max-width: 100%; }
+.foe .pic img { height: 2.3em; width: auto; }
+td.r, th.r { text-align: right; padding-right: 1.4em; }
+.shot.xs { width: 62%; margin: 0 auto; }
+.log td { height: 1.9em; }
+.key small { font-weight: 400; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+<div class="band">For the Atari 7800 with the AstroCart</div><div class="stripes"><i></i><i></i><i></i></div>
+<img class="logo" src="img/logo.png" alt="Mega Racer">
+<div class="tagline">Six tracks, three rivals, one very fast red car.</div>
+<img class="art" src="img/race6.png" alt="Racing at CALDERA">
+<div class="foot"><b>Game Manual</b> &middot; Version 1.0</div>
+</section>
+
+<!-- 2 -->
+<section class="page">
+<h2>Welcome to the Grid</h2><div class="stripes"><i></i><i></i><i></i></div>
+<p>Six tracks. Three rivals. Three credits. A car that starts out ordinary, and a garage that can make it anything but.</p>
+<p><b>Mega Racer 7800</b> is a top-down arcade racer in the spirit of the great sprint cabinets. Races are <b>five laps</b>, and only <b>first place</b> sends you on to the next track. Grab wrenches off the road, spend them between races, and keep out of the oil.</p>
+<img class="shot sm" src="img/race.png" alt="Racing on MEGA OVAL"><div class="cap">MEGA OVAL: you're in the red car.</div>
+<h3>Your rivals</h3>
+<div class="two"><div><div class="foe"><div class="pic"><img src="img/car_you.png" alt=""></div><div><h3>You</h3><p>The red one. Hard to miss, easy to hit.</p></div></div><div class="foe"><div class="pic"><img src="img/car_blue.png" alt=""></div><div><h3>Blue Bolt</h3><p>Starts in front. The least power, and careful in corners.</p></div></div></div><div><div class="foe"><div class="pic"><img src="img/car_gold.png" alt=""></div><div><h3>Gold Rush</h3><p>No weak spots. Often the one to beat.</p></div></div><div class="foe"><div class="pic"><img src="img/car_viper.png" alt=""></div><div><h3>Viper</h3><p>The most power, and the last to brake.</p></div></div></div></div>
+<p>Rivals keep to their own lanes, pass where there's room, take the boost pads, and will use a shortcut if you don't.</p>
+<div class="folio">2</div>
+</section>
+
+<!-- 3 -->
+<section class="page">
+<h2>Getting Started</h2><div class="stripes"><i></i><i></i><i></i></div>
+<p>You need an <b>AstroCart</b> in an NTSC Atari 7800, and a <b>two-button joystick</b> in the left port. A <b>SaveKey</b> or AtariVox in the right port keeps your scores (page&nbsp;13); plug it in before you switch on.</p>
+<p>The title plays over a race of its own. Leave it a while and it shows the best drivers.</p>
+<img class="shot sm" src="img/title.png" alt="The title screen"><div class="cap">Left and right choose the track; up and down, the level.</div>
+<h3>Track</h3><p>At first there's only MEGA OVAL. Win it and DUST DEVIL opens, and so on. Once a track is open, a new career may start there.</p>
+<h3>Level</h3>
+<table><tr><th>Level</th><th>Rivals</th><th>Points for a finish</th></tr>
+<tr><td><b>EASY</b></td><td>Less power, gentler in the corners</td><td>Half</td></tr>
+<tr><td><b>NORMAL</b></td><td>A fair race</td><td>Full</td></tr>
+<tr><td><b>EXPERT</b></td><td>Tuned cars from the first race</td><td>Double</td></tr></table>
+<p>Press <b>button 1</b> to race.</p>
+<div class="folio">3</div>
+</section>
+
+<!-- 4 -->
+<section class="page">
+<h2>Controls</h2><div class="stripes"><i></i><i></i><i></i></div>
+<div class="keys">
+<div class="key">Left / Right</div><div><b>Steer.</b> A tap is a small correction; hold it to turn hard.</div>
+<div class="key a">Button 1</div><div><b>Gas.</b></div>
+<div class="key b">Button 2</div><div><b>Brake,</b> and then reverse.</div>
+<div class="key c">Up</div><div><b>DRS,</b> when the bar says READY! (page&nbsp;6).</div>
+<div class="key">Down, held</div><div><b>Rescue.</b> Hold it for most of a second to call the helicopter, which puts you back on the road.</div>
+<div class="key st">Pause</div><div><b>Pause.</b> Pause again, or button 1, goes on.</div>
+<div class="key st">Reset</div><div><b>Back to the title.</b> It ends the career, and its score with it.</div></div>
+<img class="shot sm" src="img/pause.png" alt="Paused"><div class="cap">Paused at NEON CROSS.</div>
+<h3>In a browser</h3>
+<p>The game also plays at <b>jasonfrowe.github.io/Mega_Racer_7800</b>. The <b>arrow keys</b> are the joystick, <b>Z</b> is button 1 and <b>X</b> button 2. <b>F4</b> is Pause and <b>F3</b> Reset. A gamepad works too.</p>
+<div class="folio">4</div>
+</section>
+
+<!-- 5 -->
+<section class="page">
+<h2>The Screen</h2><div class="stripes"><i></i><i></i><i></i></div>
+<div class="hud"><img src="img/hud.png" alt="The two lines along the top"><div class="tag" style="left:8%">1</div><div class="tag" style="left:32%">2</div><div class="tag" style="left:50%">3</div><div class="tag" style="left:62%">4</div><div class="tag" style="left:75%">5</div><div class="tag" style="left:94%">6</div></div>
+<div class="legend"><div class="n">1</div><div><b>Lap,</b> yellow on the last one. Under it, the <b>DRS bar</b> and what it's doing.</div>
+<div class="n">2</div><div><b>Time</b> since GO!</div>
+<div class="n">3</div><div><b>Your place.</b></div>
+<div class="n">4</div><div><b>Wrenches</b> to spend.</div>
+<div class="n">5</div><div>A heart for each <b>credit</b> you have left.</div>
+<div class="n">6</div><div><b>Score,</b> and under it your <b>speed.</b></div></div>
+<div style="height:0.8em"></div>
+<img class="shot" src="img/grid.png" alt="The starting grid"><div class="cap">The grid is two by two, and you start third.</div>
+<p>The <b>small map</b> at the bottom left has a dot for each car, in its colour. Messages come up on the second line: your lap time, FINAL LAP, or WRONG WAY.</p>
+<p>After the flag, the cars keep going round. Press a button when you've seen enough.</p>
+<div class="folio">5</div>
+</section>
+
+<!-- 6 -->
+<section class="page">
+<h2>Driving</h2><div class="stripes"><i></i><i></i><i></i></div>
+<p>The car <b>grips, and then it slides.</b> Turn in early, let it drift, and get back on the gas before the corner ends. When the tyres smoke, you're losing speed.</p>
+<ul><li><b>Walls don't grab.</b> Skim one and you keep most of your speed.</li><li><b>Lean on people.</b> Cars that touch push each other aside, and nobody blows up.</li></ul>
+<h3>DRS: the Drag Reduction System</h3>
+<p>A burst of power, for passing. The bar takes about eight seconds to fill while you're behind the leader, but less than a second and a half when you're <b>IN RANGE</b>, close behind the car ahead. When it says <b>READY!</b>, push up for two and a half seconds of extra speed. It doesn't fill while you lead.</p>
+<div class="tip"><b>Save it for a straight.</b> And pull out before you use it: the car in front isn't going to move.</div>
+<h3>Crashes</h3>
+<div class="two"><div><img class="shot" src="img/crash.png" alt="A crash"></div><div><img class="shot" src="img/heli.png" alt="The helicopter"></div></div>
+<div class="cap">Head on into a wall at speed, and the car blows up. The helicopter brings you back.</div>
+<p>It costs you more than a second, and all your speed.</p>
+<div class="folio">6</div>
+</section>
+
+<!-- 7 -->
+<section class="page">
+<h2>On the Road</h2><div class="stripes"><i></i><i></i><i></i></div>
+<h3>Good for you</h3><div class="foe"><div class="pic"><img src="img/spr_wrench.png" alt=""></div><div><h3>Wrench</h3><p>Worth 100 points now, and a better car later. The commonest thing on the road.</p></div></div><div class="foe"><div class="pic"><img src="img/spr_coin.png" alt=""></div><div><h3>Coin</h3><p>500 points.</p></div></div><div class="foe"><div class="pic"><img src="img/spr_can.png" alt=""></div><div><h3>DRS canister</h3><p>Fills the DRS bar at once, even if you lead.</p></div></div><div class="foe"><div class="pic"><img src="img/spr_pad.png" alt=""></div><div><h3>Boost pad</h3><p>A half second push. Anyone can use it, rivals too. Always in the same places.</p></div></div><h3>Not so good</h3><div class="foe"><div class="pic"><img src="img/spr_oil.png" alt=""></div><div><h3>Oil</h3><p>The car spins and won't steer. Slicks move from race to race, never on to a boost pad.</p></div></div><div class="foe"><div class="pic"><img src="img/spr_tornado.png" alt=""></div><div><h3>Tornado</h3><p>On DUST DEVIL and CALDERA. It wanders the track the wrong way round, and spins whoever it meets.</p></div></div><div class="tip"><b>In a spin?</b> Come off the gas and wait for the tyres to bite. Better TYRES make it shorter.</div>
+<div class="folio">7</div>
+</section>
+
+<!-- 8 -->
+<section class="page">
+<h2>Gates &amp; Shortcuts</h2><div class="stripes"><i></i><i></i><i></i></div>
+<p>FROSTBITE and CALDERA have a <b>shortcut</b>, and across it a <b>gate</b> that opens and shuts by the clock: open for a little over three seconds, shut for six.</p>
+<img class="shot xs" src="img/gate_shut.png" alt="The gate, shut"><div class="cap">Shut. It's a wall like any other.</div>
+<img class="shot xs" src="img/gate_open.png" alt="The gate, open"><div class="cap">Open: go!</div>
+<p>Get through and you skip a whole loop of the track, with <b>250 points</b> for your nerve. The gate never shuts on a car that's in it.</p>
+<div class="warn"><b>Rivals watch the gate too,</b> and take the shortcut when they can.</div>
+<div class="folio">8</div>
+</section>
+
+<!-- 9 -->
+<section class="page">
+<h2>The Tracks</h2><div class="stripes"><i></i><i></i><i></i></div>
+<div class="track"><img src="img/track1.png" alt="MEGA OVAL from above"><div><h3>1. MEGA OVAL</h3><p>Trees, and four corners. Learn to drift here, and to pass with DRS on the long straights.</p><div class="facts">1 oil slick &middot; 2 boost pads</div></div></div><div class="track"><img src="img/track2.png" alt="DUST DEVIL from above"><div><h3>2. DUST DEVIL</h3><p>A long way round, back and forth through the sand, with hairpins at the ends.</p><div class="facts">2 oil slicks &middot; 2 boost pads &middot; tornado</div></div></div><div class="track"><img src="img/track3.png" alt="DOCKSIDE from above"><div><h3>3. DOCKSIDE</h3><p>Short, and sharp: tight turns between the containers, and three slicks to find.</p><div class="facts">3 oil slicks &middot; 2 boost pads</div></div></div>
+<div class="folio">9</div>
+</section>
+
+<!-- 10 -->
+<section class="page">
+<h2>More Tracks</h2><div class="stripes"><i></i><i></i><i></i></div>
+<div class="track"><img src="img/track4.png" alt="FROSTBITE from above"><div><h3>4. FROSTBITE</h3><p>Ice. The car goes where it was going, not where you point it. Brake early, turn early, and mind the gate.</p><div class="facts">2 oil slicks &middot; 2 boost pads &middot; gate &middot; low grip</div></div></div><div class="track"><img src="img/track5.png" alt="NEON CROSS from above"><div><h3>5. NEON CROSS</h3><p>A figure of eight, nearly flat out. The two roads meet in the middle, and so do the cars.</p><div class="facts">3 oil slicks &middot; 2 boost pads &middot; crossing</div></div></div><div class="track"><img src="img/track6.png" alt="CALDERA from above"><div><h3>6. CALDERA</h3><p>Everything at once: hairpins, a gate, a tornado, and lava on the other side of the wall.</p><div class="facts">3 oil slicks &middot; 2 boost pads &middot; gate &middot; tornado</div></div></div><h3>And then?</h3><p>Win at CALDERA for <b>2,500 points</b>, and it's back to MEGA OVAL with everything you own. The rivals have been to a garage as well: faster in the second round, faster still in the third, and with more oil on the tracks that had least.</p>
+<div class="folio">10</div>
+</section>
+
+<!-- 11 -->
+<section class="page">
+<h2>The Garage</h2><div class="stripes"><i></i><i></i><i></i></div>
+<p>Between races, spend your wrenches. Each part has four steps, at <b>2, 4, 6</b> and <b>8 wrenches</b>: 20 for a part, 80 for the lot.</p>
+<img class="shot sm" src="img/garage.png" alt="The garage"><div class="cap">Green squares are what you have. The price of the next step is on the right.</div>
+<p>Up and down choose; <b>button 1</b> buys. <b>RACE!</b> goes on to the grid.</p>
+<table><tr><th>Part</th><th>What it does</th></tr>
+<tr><td><b>ENGINE</b></td><td>More power, all the time: a higher top speed.</td></tr>
+<tr><td><b>GEARBOX</b></td><td>A harder pull at low speed. Out of corners, and off the line.</td></tr>
+<tr><td><b>TYRES</b></td><td>More grip, and shorter skids on oil. A great help on the ice.</td></tr>
+<tr><td><b>TURBO</b></td><td>DRS lasts longer and pulls harder, and from the second step, fills faster.</td></tr></table>
+<h3>Cash in</h3><p>Wrenches are worth <b>200 points</b> each here. They go five at a time, or, when there's nothing left to buy, all together.</p>
+<div class="tip"><b>First buys:</b> a step of everything is only 8 wrenches.</div>
+<div class="folio">11</div>
+</section>
+
+<!-- 12 -->
+<section class="page">
+<h2>Winning &amp; Losing</h2><div class="stripes"><i></i><i></i><i></i></div>
+<img class="shot sm" src="img/results.png" alt="The results"><div class="cap">A win at MEGA OVAL, with a track record.</div>
+<table><tr><th>Place</th><th class="r">Points</th><th class="r">Wrenches</th><th>Then</th></tr><tr><td><b>1st</b></td><td class="r">1,000</td><td class="r">4</td><td>On to the next track</td></tr><tr><td><b>2nd</b></td><td class="r">500</td><td class="r">2</td><td>A credit, and race again</td></tr><tr><td><b>3rd</b></td><td class="r">250</td><td class="r">1</td><td>A credit, and race again</td></tr><tr><td><b>4th</b></td><td class="r">100</td><td class="r">1</td><td>A credit, and race again</td></tr></table>
+<p>The points are for NORMAL: half on EASY, double on EXPERT.</p>
+<p>You have <b>three credits</b>. Anything but a win costs one, and you race the same track again, with the wrenches you've picked up. Lose the last, and the career is over.</p>
+<div class="note"><b>Losing isn't wasted.</b> Every race pays at least a wrench, plus all you find. A tuned car often wins the second try.</div>
+<div class="folio">12</div>
+</section>
+
+<!-- 13 -->
+<section class="page">
+<h2>Scores &amp; Records</h2><div class="stripes"><i></i><i></i><i></i></div>
+<img class="shot sm" src="img/scores.png" alt="Best drivers and track records"><div class="cap">Six drivers, and the best lap of each track.</div>
+<table><tr><th>For</th><th class="r">Points</th></tr>
+<tr><td>A race</td><td class="r">100 to 1,000</td></tr><tr><td>Winning at CALDERA</td><td class="r">2,500 more</td></tr><tr><td>A track record</td><td class="r">500</td></tr><tr><td>A coin</td><td class="r">500</td></tr><tr><td>A shortcut</td><td class="r">250</td></tr><tr><td>A wrench cashed in</td><td class="r">200</td></tr><tr><td>A wrench picked up</td><td class="r">100</td></tr></table>
+<p>A score in the top six asks for your <b>initials</b>: up and down for the letter, button 1 for the next one, button 2 to go back.</p>
+<div class="note"><b>With a SaveKey</b> or AtariVox in the right port, scores, records, the tracks you've opened and your level are kept when the power's off. Without one, they last until then. In a browser, the browser keeps them. A career is never kept: it lasts from the title to the last credit.</div>
+<div class="folio">13</div>
+</section>
+
+<!-- 14 -->
+<section class="page">
+<h2>Driving School</h2><div class="stripes"><i></i><i></i><i></i></div>
+<ul>
+<li><b>Look ahead, not at the car.</b> The small map shows the next corner before the screen does.</li>
+<li><b>Slow in, fast out.</b> Lift before the corner. The rivals slow for the tight ones, and so should you, at first.</li>
+<li><b>Sit in range.</b> Second place with a full DRS bar beats first place with an empty one, until the last lap.</li>
+<li><b>Leave the last straight for DRS.</b></li>
+<li><b>Fetch the wrench, not the coin,</b> until the car is finished. After that, everything is points.</li>
+<li><b>Look both ways</b> in the middle of NEON CROSS. The map shows who's coming.</li>
+<li><b>On ice, turn before you want to.</b> Point the car early, and let it drift round.</li>
+<li><b>Pinned on a wall?</b> Brake, and turn as you back off. If you're truly stuck, call the helicopter.</li>
+<li><b>Don't cross a tornado's bows.</b> Pass behind it.</li>
+<li><b>Never hit a wall square on.</b> At an angle it's a scrape. Square on, it's a helicopter ride.</li></ul>
+<img class="shot sm" src="img/race5.png" alt="NEON CROSS"><div class="cap">NEON CROSS, where the road crosses itself.</div>
+<div class="folio">14</div>
+</section>
+
+<!-- 15 -->
+<section class="page">
+<h2>Race Log</h2><div class="stripes"><i></i><i></i><i></i></div>
+<p>For lap times worth writing down. Pencil is best: they get better.</p><table class="log"><tr><th>Track</th><th>Best lap</th><th>Driver</th><th>Date</th></tr><tr><td><b>MEGA OVAL</b></td><td></td><td></td><td></td></tr><tr><td><b>DUST DEVIL</b></td><td></td><td></td><td></td></tr><tr><td><b>DOCKSIDE</b></td><td></td><td></td><td></td></tr><tr><td><b>FROSTBITE</b></td><td></td><td></td><td></td></tr><tr><td><b>NEON CROSS</b></td><td></td><td></td><td></td></tr><tr><td><b>CALDERA</b></td><td></td><td></td><td></td></tr></table><h3>To beat</h3><p>The rivals' best laps in a test race on EXPERT:</p><table><tr><td>MEGA OVAL</td><td class="r">0:08.90</td><td>FROSTBITE</td><td class="r">0:14.56</td></tr><tr><td>DUST DEVIL</td><td class="r">0:14.13</td><td>NEON CROSS</td><td class="r">0:10.50</td></tr><tr><td>DOCKSIDE</td><td class="r">0:08.76</td><td>CALDERA</td><td class="r">0:14.70</td></tr></table><h3>Notes</h3><div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<div class="folio">15</div>
+</section>
+
+<!-- 16: the back -->
+<section class="page back">
+<img class="logo" src="img/logo.png" alt="Mega Racer"><div class="stripes"><i></i><i></i><i></i></div>
+<p style="margin-top:0.8em"><b>Grab wrenches. Win races. Tune up.</b></p>
+<div class="grid4"><img src="img/race2.png" alt="DUST DEVIL"><img src="img/race3.png" alt="DOCKSIDE"><img src="img/race4.png" alt="FROSTBITE"><img src="img/race5.png" alt="NEON CROSS"></div>
+<ul><li><b>Six tracks</b> with their own looks, music and hazards</li><li><b>Three rivals</b> who race their own lines, on three levels</li><li><b>A garage</b> with four parts to tune</li><li><b>Shortcuts, boost pads, tornadoes</b> and a helicopter</li><li><b>Real grip and drift</b> for all four cars, by the AstroCart's math unit, and music on two POKEYs</li></ul>
+<p class="small"><b>MEGA RACER 7800</b><br>Atari 7800, NTSC &middot; AstroCart &middot; Two-button joystick &middot; SaveKey or AtariVox optional.<br>A port of RP Mega Racer for the Picocomputer RP6502.<br>Jason F. Rowe, 2026. GNU General Public License v3.<br>github.com/jasonfrowe/Mega_Racer_7800</p>
+</section>
+</body>
+</html>

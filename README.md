@@ -7,7 +7,7 @@ music.
 
 [![Mega Racer 7800: click to play it in your browser](docs/mega_racer.gif)](https://jasonfrowe.github.io/Mega_Racer_7800/)
 
-**[Play it in your browser](https://jasonfrowe.github.io/Mega_Racer_7800/)**
+**[Play it in your browser](https://jasonfrowe.github.io/Mega_Racer_7800/)** &middot; **[Read the manual](docs/manual/Mega_Racer_7800_Manual_5x7.pdf)** (16 pages, 5 x 7 inches)
 
 | | | |
 |---|---|---|
