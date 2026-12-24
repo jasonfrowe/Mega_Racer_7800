@@ -112,11 +112,11 @@ spot
     SUBROUTINE
 new_pickup
     ldy #WRENCH
-    lda M_RND
-    cmp #130
+    lda M_RND               ; of 256: 130 wrenches, 106 coins, 20 cans (46 in the original:
+    cmp #130                ; too many free DRS charges, which win races)
     bcc .k
     iny
-    cmp #210
+    cmp #236
     bcc .k
     iny
 .k
