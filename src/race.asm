@@ -101,6 +101,23 @@ race_setup
     clc
     adc tune_power,y
     sta r_skill,x
+    lda #0                  ; NORMAL and EXPERT have more on the tracks that were easy
+    cpx #0
+    beq .even
+    ldy level
+    beq .even
+    ldy track
+    lda more,y
+.even
+    sta t6
+    asl
+    clc
+    adc r_skill,x
+    sta r_skill,x
+    lda t7
+    clc
+    adc #1
+    tay
     ; corner speed: 256 + its own + 32 a tune
     lda r_pace0,x
     clc
@@ -109,10 +126,21 @@ race_setup
     lda tune_turnh,y
     adc #0
     sta r_paceh,x
+    lda t6                  ; 3 of corner speed for 2 of power, and a half of grip
+    asl
+    clc
+    adc t6
+    adc r_pacel,x
+    sta r_pacel,x
+    bcc .np
+    inc r_paceh,x
+.np
     cpx #0
     beq .me
-    lda car_grip,x
+    lda t6
+    lsr
     clc
+    adc car_grip,x
     adc tune_grip,y
     sta car_grip,x
     jmp .next
@@ -143,6 +171,7 @@ tune_power  .byte -18,0,18,36,54
 tune_turnl  .byte 214,246,22,54,86
 tune_turnh  .byte 0,0,1,1,1
 tune_grip   .byte -5,0,5,10,15
+more        .byte 6,7,2,9,0,0 ; by track: 9 is about a level
 
 ; car_put: car X at (ax_, ay_), stopped, facing along the line's point Y
     SUBROUTINE

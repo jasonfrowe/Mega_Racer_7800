@@ -9,6 +9,9 @@ very well. Since then: the race stays up after the flag until a button is presse
   frames. It depends on how the race goes, and Neon Cross is the heaviest: over 8 starts on NORMAL with four slicks it had 1.4% on
   average. **At the hardest it fails** (`--level 2 --round 2 --ups 4`, four slicks): 2.2% on average over 16 starts, 5% in the
   worst. Caldera has 1.6% there. In play your own car has no AI to run, so it should do a little better.
+- The balance, on NORMAL, is set by Jason's races with nothing from the garage (they're in the manual). Neon Cross and Caldera felt
+  right to them, and there their time was 97% of the winner's in `race.py`. The other four were too easy, at 88 to 95%: `more` in
+  `src/race.asm` brings those to about 97%, on NORMAL and EXPERT but not on EASY.
 - `tests/garage.py`: every step of every upgrade makes a difference. The numbers aren't the original's any more: Jason found the
   turbo too good (it's half what it was) and hardly noticed the others.
 - `tests/oil.py`: 8 starts on each track after 12 wins. Slicks are 128 px apart or more, and each leaves a lane of 9 px or more for
