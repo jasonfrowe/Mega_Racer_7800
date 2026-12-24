@@ -21,7 +21,7 @@ J_B1 = 16
 J_B2 = 32
 J_PAUSE = 64
 J_RESET = 128
-CREDITS = 3
+CREDITS = 2                 ; in reserve: three tries in all
 NTRACKS = 6
 
     SUBROUTINE

@@ -208,9 +208,12 @@ LETTERS = {
     "O": "2555552", "P": "6556444", "Q": "2555573", "R": "6556555", "S": "3443116", "T": "7222222", "U": "5555557", "V": "5555552",
     "W": "5557775", "X": "5522255", "Y": "5552222", "Z": "7112447", "!": "2222202", "?": "7113202", ".": "0000002", ",": "0000024",
     ":": "0020020", "-": "0007000", "/": "1112444", "'": "2200000", "+": "0027200", "(": "1222221", ")": "4222224", "*": "0525250",
-    ">": "4212400", "<": "1246421", "=": "0070700", "%": "5112445", "$": "0577720", "&": "5577275", "#": "0777770", "@": "0070000",
+    ">": "4212400", "<": "1246421", "=": "0070700", "&": "5577275", "#": "0777770", "@": "0070000",
 }
-# $ a heart (a credit); & a wrench; # a full pip; @ an empty one
+# & a wrench; # a full pip; @ an empty one
+
+# two cells each: $% a heart (a try in reserve), [] one that's used
+HEARTS = {"$%": (".#.#.", "#####", "#####", "#####", ".###.", "..#.."), "[]": (".#.#.", "#.#.#", "#...#", "#...#", ".#.#.", "..#..")}
 
 
 def font():
@@ -222,6 +225,10 @@ def font():
             for y, r in enumerate(rows):
                 b = sum(((int(r) >> (2 - x)) & 1) * (ink + 1) << (6 - 2 * x) for x in range(3))
                 f[7 - y, ink * 64 + i] = b
+        for pair, rows in HEARTS.items():
+            for y, r in enumerate(rows):
+                for c, half in zip(pair, (r[:4], r[4:])):
+                    f[7 - y, ink * 64 + ord(c) - 32] = sum((ink + 1) << (6 - 2 * x) for x, q in enumerate(half) if q == "#")
     # 192-196: the DRS bar, 0-4 pixels of colour 2 over colour 3's line; 197: solid colour 3
     for k in range(5):
         for y in range(1, 6):

@@ -344,8 +344,9 @@ result_step
     jmp shop_enter
 .lost
     jsr save_store
-    dec credits
+    lda credits             ; none in reserve: that was the last
     beq .over
+    dec credits
     jmp shop_enter
 .over
     jmp over_enter
@@ -393,16 +394,8 @@ shop_enter
 .none
     TXT s_noneyet
 .cr
-    INK INK3
-    MAT 24,30
-    ldx credits
-.c
-    stx t7
-    lda #"$"
-    jsr putc
-    ldx t7
-    dex
-    bne .c
+    MAT 24,31
+    jsr hearts
     lda #SHOP_RACE
     ldx wrenches
     cpx #2
@@ -703,7 +696,7 @@ shop_step
     rts
 
 ; ---------------------------------------------------------------------------
-; out of credits
+; that was the last try
     SUBROUTINE
 over_enter
     jsr text_enter

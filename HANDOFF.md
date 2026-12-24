@@ -13,7 +13,8 @@ very well. Since then: the race stays up after the flag until a button is presse
   of a car. (They used to land side by side and shut the road: `oil_clash` said yes when it meant no.)
 - `tests/flow.py`: all six tracks to choose from, title, race, pause, home with the button held, results, garage, an upgrade, the next track, game over,
   initials, scores.
-- 20 minutes of the cars going round after the flag, on three tracks: the score, credits, places and times stay as they were.
+  And three races lost in a row: two hearts in reserve, one, none, game over.
+- 20 minutes of the cars going round after the flag, on three tracks: the score, hearts, places and times stay as they were.
 - The browser version, in Chrome: a race, and a save that's there after a reload.
 - `tests/save.py`: a blank SaveKey, one that was written, one from a version with locked tracks, a damaged one, and that nothing else on it changes.
 - The manual's facts, against the code, and its pages by eye.

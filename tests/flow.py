@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Walk through every screen, headless, with a picture of each: tests/flow.py OUTDIR
 
-A race won (the garage, an upgrade, the next track), and one lost with the last credit (initials, high scores, the title). The
+A race won (the garage, an upgrade, the next track), and one lost with none in reserve (initials, high scores, the title); and a
+career of nothing but lost races, to count the tries. The
 races are cut short by moving the cars on to their last lap. Checks the state at each stop."""
 import re
 import subprocess
@@ -49,11 +50,11 @@ def script(sym, won):
     if won:
         tap("Pause"); do(30); expect(PAUSE)
         tap("Pause"); do(10); expect(RACE)
-    # yours four laps done, or the others'; and with the last credit
+    # yours four laps done, or the others'; and with no tries in reserve
     laps = (4, 0, 0, 0) if won else (0, 4, 4, 4)
     do(1, poke("autopilot", 1), poke("r_done", *laps), poke("r_lap", *laps), poke("r_progh", *(3 if x else 0 for x in laps)), poke("score", 0xD0, 7))
     if not won:
-        do(60 * 14, poke("r_done", 4), poke("r_lap", 4), poke("credits", 1))
+        do(60 * 14, poke("r_done", 4), poke("r_lap", 4), poke("credits", 0))
     # home with the button held: the race stays up, however long, until it's let go and pressed again
     do(60 * 8, "press P1 Button 1")
     do(60 * (6 if won else 9), poke("autopilot", 0))
@@ -91,6 +92,21 @@ def script(sym, won):
     return out, want, f
 
 
+def career(sym):
+    """Lose every race: two hearts in reserve, so three tries"""
+    p = lambda n, v: f"poke {sym[n]:x} {v:02x}"
+    f, out = 300, ["300 press P1 Button 1", "304 release P1 Button 1"]
+    for _ in range(3):
+        f += 280
+        out += [f"{f} peek {sym['credits']:x}", f"{f} snap"]
+        out += [f"{f + 2} {c}" for c in (p("autopilot", 1), p("r_done", 5), p("r_place", 4), p("r_fin", 1))] + [f"{f + 4} {p('autopilot', 0)}"]
+        for at in (80, 160):                    # on from the race, and from the results
+            out += [f"{f + at} press P1 Button 1", f"{f + at + 6} release P1 Button 1"]
+        f += 240
+        out += [f"{f} peek {sym['state']:x}", f"{f} snap", f"{f + 1} {p('cursor', 5)}", f"{f + 10} press P1 Button 1", f"{f + 16} release P1 Button 1"]
+    return out + [f"{f + 20} exit"], [2, SHOP, 1, SHOP, 0, OVER], f
+
+
 def main():
     out, sym = Path(sys.argv[1]), symbols()
 
@@ -110,8 +126,17 @@ def main():
             want, got = want + CASHED, got + list(zip(score, left))
         return d.name, want, got
 
-    with ThreadPoolExecutor(2) as ex:
-        res = list(ex.map(go, (True, False)))
+    def lose():
+        d = out / "career"
+        d.mkdir(parents=True, exist_ok=True)
+        lines, want, end = career(sym)
+        (d / "script.txt").write_text("\n".join(lines) + "\n")
+        subprocess.run([str(ROOT / "tests/run.sh"), str(d / "script.txt"), str(d), str(end // 60 + 10)], capture_output=True)
+        return "career", want, [int(w[2], 16) for w in map(str.split, (d / "log.txt").read_text().splitlines()) if len(w) == 3 and w[1] in (f"{sym['credits']:04x}", f"{sym['state']:04x}")]
+
+    with ThreadPoolExecutor(3) as ex:
+        last = ex.submit(lose)
+        res = [*ex.map(go, (True, False)), last.result()]
     for name, want, got in res:
         print(name, "ok" if want == got else f"FAILED: wanted {want}, got {got}")
     sys.exit(any(w != g for _, w, g in res))

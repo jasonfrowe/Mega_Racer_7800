@@ -28,7 +28,8 @@ music.
 
 On the title, Left and Right choose the track, any of the six, and Up and Down the level.
 
-- **Win to go on.** Each race is five laps. The winner goes on to the next track; anyone else loses one of three credits.
+- **Win to go on.** Each race is five laps. The winner goes on to the next track; anyone else tries again. The two hearts are your
+  tries in reserve: each one you use leaves an outline, and with none left, this race is your last.
   After the sixth track they come round again, with faster rivals and more oil.
 - **DRS** is extra power for a few seconds. It charges behind the leader, and much faster close behind another car.
 - **Pickups**: wrenches to spend in the garage, coins for 500 points, canisters that fill your DRS.

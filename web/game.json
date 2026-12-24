@@ -16,7 +16,7 @@
     ["On the title: the track / the level", "[←] [→] / [↑] [↓]"]
   ],
   "about": [
-    "Win the race to go on to the next track; anything less costs one of your three credits. Pick up wrenches on the road and spend them in the garage on the engine, gearbox, tyres and turbo. Watch out for oil, tornadoes, and the gate that shuts across the shortcut.",
+    "Win the race to go on to the next track; anything less costs one of the two hearts you have in reserve, and with none left, the race you're in is your last. Pick up wrenches on the road and spend them in the garage on the engine, gearbox, tyres and turbo. Watch out for oil, tornadoes, and the gate that shuts across the shortcut.",
     "Built for the AstroCart: its math unit gives all four cars real grip and drift, and its two POKEY chips play the music. High scores and lap records are kept in the browser, as on a SaveKey.",
     "A port of <a href=\"https://github.com/jasonfrowe/RPMegaRacer\">RP Mega Racer</a> for the RP6502 Picocomputer. The <a href=\"https://github.com/jasonfrowe/Mega_Racer_7800/blob/main/docs/manual/Mega_Racer_7800_Manual_5x7.pdf\">manual</a> has the rest."
   ],

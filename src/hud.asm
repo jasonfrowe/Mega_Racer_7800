@@ -1,7 +1,7 @@
 ; ===========================================================================
 ; Text. The font is 3 x 7 in cells of 4 x 8, ASCII 32-95; a code's top bits are its
 ; ink: 0, 64, 128 for the palette's colours 1-3. Some signs are pictures: & a
-; wrench, $ a credit, # and @ a full and an empty pip.
+; wrench, $% a try in reserve, [] a used one, # and @ a full and an empty pip.
 ; Text goes to (dst), which moves along.
 ; ===========================================================================
 
@@ -407,17 +407,8 @@ hud_step
     AT hudtext+25
     lda wrenches
     jsr num2
-    INK INK3
-    ldx #2
-.cr
-    lda #0
-    cpx credits
-    bcs .c0
-    lda #"$"-32+INK3
-.c0
-    sta hudtext+29,x
-    dex
-    bpl .cr
+    AT hudtext+28
+    jsr hearts
     lda score               ; (the slowest: only when it's new)
     ldy score+1
     cmp hudscore
@@ -440,6 +431,32 @@ s_ready .byte "READY!  ",0
 s_none  .byte "        ",0
 s_range .byte "IN RANGE",0
 s_lead  .byte "LEADING ",0
+
+; hearts: the tries in reserve, at dst. None left: this race is the last
+    SUBROUTINE
+hearts
+    INK INK3
+    ldx #0
+.h
+    lda #"$"
+    cpx credits
+    bcc .full
+    lda #"["
+.full
+    sta t0
+    jsr putc
+    ldy t0
+    iny                     ; its other half: "%"
+    cpy #"$"+1
+    beq .half
+    iny                     ; or "]"
+.half
+    tya
+    jsr putc
+    inx
+    cpx #CREDITS
+    bne .h
+    rts
 
 ; place: A = 1-4, as 1ST
     SUBROUTINE
