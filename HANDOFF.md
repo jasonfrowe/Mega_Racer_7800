@@ -6,7 +6,7 @@ very well. Since then: the race stays up after the flag until a button is presse
 ## What has been checked, in the emulator
 
 - `tests/race.py`: with the AI in all four cars, five laps on each of the six tracks. Everyone finishes. Tracks 1-4 have no late
-  frames; Neon Cross has 82 of 4277 (1.9%), Caldera 101 of 5717 (1.8%). The limit is 2%, so there's little room left on those.
+  frames; Neon Cross has 77 of 4277 (1.8%), Caldera 92 of 5717 (1.6%). The limit is 2%, so there's little room left on those.
 - At the hardest (`--level 2 --round 2 --ups 4`): all pass but **Neon Cross, which fails** with 2.2% late (96 of 4276). Caldera
   has 0.9%; it was the one that failed before. In play your own car has no AI to run, so it should do a little better.
 - `tests/flow.py`: title, race, pause, home with the button held, results, garage, an upgrade, the next track, game over,

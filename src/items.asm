@@ -870,13 +870,11 @@ draw_dots
     lsr
     lsr
     lsr
-    clc
-    adc #MAPX-4
+    adc #MAPX-2             ; the dot's middle is 2 in; the carry rounds it
     sta sx
     lda car_yh,x
     lsr
     lsr
-    clc
     adc #MAPY+8
     clc
     adc pfs
