@@ -8,6 +8,24 @@ COIN        = 1
 CAN         = 2
 NPUFF       = 6
 DEAD        = 255
+OIL_LANE    = 25    ; px from a slick's middle to one side of the road, or more: it's 11 px wide each way
+OIL_APART   = 64    ; 2 px: one slick from the next, across or down, so that two never shut the road
+
+    MAC LANE_BY             ; A = px off the line, on side {1}: again, if no lane is left past it
+    sta t0
+    clc
+    adc {2},y
+    cmp #OIL_LANE
+    bcs .fine{1}
+    lda {1},y
+    sec
+    sbc t0
+    cmp #OIL_LANE
+    bcs .fine{1}
+    jmp anywhere
+.fine{1}
+    lda t0
+    ENDM
 
 ; anywhere: a place on the road, to t2, t3. t4 bit 7: off the racing line, for oil
     SUBROUTINE
@@ -50,10 +68,12 @@ anywhere
     cmp T_PL,y
     bcc .left
     jsr .some
+    LANE_BY T_PR,T_PL
     jmp .spot
 .left
     lda T_PL,y
     jsr .some
+    LANE_BY T_PL,T_PR
     eor #$FF
     clc
     adc #1
@@ -149,7 +169,7 @@ items_setup
 .o
     cpx oils
     bcs .od
-    lda #20
+    lda #40
     sta t5
 .try
     lda #$80
@@ -188,7 +208,7 @@ items_setup
     sta gate_t+1
     rts
 
-; oil_clash: carry set if (t2, t3) is within 32 px of a pad, or a slick before X
+; oil_clash: carry set if (t2, t3) is within 36 px of a pad, or OIL_APART of a slick before X
     SUBROUTINE
 oil_clash
     stx t6
@@ -200,16 +220,17 @@ oil_clash
     sec
     sbc t2
     clc
-    adc #16
-    cmp #32
+    adc #OIL_APART
+    cmp #OIL_APART*2
     bcs .ns
     lda oil_y,y
     sec
     sbc t3
     clc
-    adc #16
-    cmp #32
+    adc #OIL_APART
+    cmp #OIL_APART*2
     bcs .ns
+    sec
     rts
 .ns
     iny

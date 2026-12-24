@@ -5,11 +5,12 @@ very well. Since then: the race stays up after the flag until a button is presse
 
 ## What has been checked, in the emulator
 
-- `tests/race.py`: with the AI in all four cars, five laps on each of the six tracks. Everyone finishes. Tracks 1-4 have no late
-  frames; Neon Cross has 77 of 4277 (1.8%), Caldera 92 of 5717 (1.6%). The limit is 2%, so there's little room left on those.
-- At the hardest (`--level 2 --round 2 --ups 4`): all pass but **Neon Cross, which fails** with 2.2% late (96 of 4276). Caldera
-  has 0.9%; it was the one that failed before. On EXPERT in the first round
-  (`--level 2`) Neon Cross has 2.9% (124 of 4276). In play your own car has no AI to run, so it should do a little better.
+- `tests/race.py`: with the AI in all four cars, five laps on each of the six tracks. Everyone finishes. The limit is 2% late
+  frames. Neon Cross is the heaviest: 1.1% on NORMAL, 1.2% on EXPERT (`--level 2`), 1.6% at the hardest
+  (`--level 2 --round 2 --ups 4`). Caldera has 0.7% at most, the others next to none. It depends on how the race goes: before the
+  oil was moved apart, Neon Cross had up to 2.9%. In play your own car has no AI to run, so it should do a little better.
+- `tests/oil.py`: 16 starts on each track. Slicks are 128 px apart or more, and each leaves a lane of 9 px or more for the middle
+  of a car. (They used to land side by side and shut the road: `oil_clash` said yes when it meant no.)
 - `tests/flow.py`: title, race, pause, home with the button held, results, garage, an upgrade, the next track, game over,
   initials, scores.
 - 20 minutes of the cars going round after the flag, on three tracks: the score, credits, places and times stay as they were.
