@@ -15,6 +15,8 @@ from race import symbols  # noqa: E402
 
 TITLE, COUNT, RACE, FIN, PAUSE, RESULT, SHOP, OVER, SCORES = range(9)
 
+# the title's track, after each press
+CHOSEN = [5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 0]
 # points in tens, and wrenches left, after each press
 CASHED = [(0, 0)] * 3 + [(20, 0)] * 3 + [(120, 2), (160, 0), (160, 0)]
 
@@ -37,7 +39,10 @@ def script(sym, won):
 
     poke = lambda n, *v: f"poke {sym[n]:x} " + " ".join(f"{x:02x}" for x in v)
     expect(TITLE)
-    tap("P1 Right"); tap("P1 Up"); expect(TITLE)
+    # every track is there to choose from the start, both ways round
+    for way in ["P1 Left"] * 6 + ["P1 Right"] * 6:
+        tap(way); do(2, f"peek {sym['ttrack']:x}")
+    tap("P1 Up"); expect(TITLE)
     tap()
     do(40); expect(COUNT)
     do(200); expect(RACE)
@@ -96,6 +101,8 @@ def main():
         (d / "script.txt").write_text("\n".join(lines) + "\n")
         subprocess.run([str(ROOT / "tests/run.sh"), str(d / "script.txt"), str(d), str(end // 60 + 10)], capture_output=True)
         got = [int(w[2], 16) for w in map(str.split, (d / "log.txt").read_text().splitlines()) if len(w) == 3 and w[1] == f"{sym['state']:04x}"]
+        chosen = [int(w[2], 16) for w in map(str.split, (d / "log.txt").read_text().splitlines()) if len(w) == 3 and w[1] == f"{sym['ttrack']:04x}"]
+        want, got = want + CHOSEN, got + chosen
         if won:
             log = [w[1:] for w in map(str.split, (d / "log.txt").read_text().splitlines())]
             score = [int(w[2] + w[1], 16) - 256 for w in log if len(w) == 3 and w[0] == f"{sym['score']:04x}"]

@@ -340,15 +340,6 @@ result_step
     lda #250
     jsr points
 .n
-    ldx track
-    inx
-    cpx reached
-    bcc .save
-    beq .save
-    lda round
-    bne .save
-    stx reached
-.save
     jsr save_store
     jmp shop_enter
 .lost

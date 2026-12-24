@@ -376,8 +376,7 @@ title_step
     beq .n1
     dec ttrack
     bpl .n1
-    ldx reached
-    dex
+    ldx #NTRACKS-1
     stx ttrack
 .n1
     tya
@@ -385,7 +384,7 @@ title_step
     beq .n2
     inc ttrack
     lda ttrack
-    cmp reached
+    cmp #NTRACKS
     bcc .n2
     lda #0
     sta ttrack

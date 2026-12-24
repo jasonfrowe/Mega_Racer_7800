@@ -231,7 +231,6 @@ credits     ds 1
 round       ds 1
 wins        ds 1
 level       ds 1    ; 0 easy, 1 normal, 2 expert
-reached     ds 1    ; tracks open
 ttrack      ds 1    ; the title's choice
 demo        ds 1
 cursor      ds 1

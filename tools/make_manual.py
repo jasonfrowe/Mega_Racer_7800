@@ -35,7 +35,7 @@ class Scene:
     """A script for tools/emu/play.lua, and the names of the pictures it takes"""
     def __init__(self, track=1):
         self.f, self.s, self.names = 290, [], []
-        self.poke("reached", 6).poke("ttrack", track - 1)
+        self.poke("ttrack", track - 1)
 
     def do(self, cmd):
         self.s.append(f"{self.f} {cmd}")

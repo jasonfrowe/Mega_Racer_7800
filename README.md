@@ -26,7 +26,7 @@ music.
 | Pause | pause |
 | Reset | back to the title |
 
-On the title, Left and Right choose the track, of those you've reached, and Up and Down the level.
+On the title, Left and Right choose the track, any of the six, and Up and Down the level.
 
 - **Win to go on.** Each race is five laps. The winner goes on to the next track; anyone else loses one of three credits.
   After the sixth track they come round again, with faster rivals and more oil.
@@ -41,7 +41,7 @@ On the title, Left and Right choose the track, of those you've reached, and Up a
 
 After the flag the cars keep going round. Press a button for the results.
 
-High scores, lap records, the tracks you've reached and the level are kept on a **SaveKey** or AtariVox in the second port. Without
+High scores, lap records and the level are kept on a **SaveKey** or AtariVox in the second port. Without
 one, they last until the console is switched off.
 
 ## What it needs

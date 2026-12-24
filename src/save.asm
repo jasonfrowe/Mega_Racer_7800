@@ -1,11 +1,11 @@
 ; ===========================================================================
 ; What's kept on a SaveKey, or an AtariVox, in the second port: the high scores,
-; the lap records, the tracks reached and the level. Without one they last until
-; the power goes off.
+; the lap records and the level. Without one they last until the power goes off.
 ;
 ; 53 bytes at SV_ADDR, inside one 64-byte page of the EEPROM: "MR", the scores,
-; the records, the tracks reached, the level, and a checksum. (Cosmic Arc II has
-; $7400-$79FF, Sheepdog 7800 $7A00-$7A3F.)
+; the records, a spare byte, the level, and a checksum. (Cosmic Arc II has
+; $7400-$79FF, Sheepdog 7800 $7A00-$7A3F.) The spare was the tracks reached, when
+; they had to be won: it's 6, all of them, so that an older version takes it too.
 ;
 ;   save_init   at the start: what was kept, or else what the game comes with
 ;   save_store  keeps it: 2 or 3 frames. Only between screens
@@ -26,7 +26,6 @@ save_init
     ; what the game comes with
     lda #1
     sta level
-    sta reached
     ldx #5
 .h
     lda hs0_l,x
@@ -66,14 +65,9 @@ save_init
     jsr sv_sum
     cmp sv_buf+SV_LEN-1
     bne .r
-    lda sv_buf+2+SV_HS+SV_BEST
-    beq .r
-    cmp #NTRACKS+1
-    bcs .r
     ldy sv_buf+3+SV_HS+SV_BEST
     cpy #3
     bcs .r
-    sta reached
     sty level
     ldx #SV_HS-1
 .s
@@ -117,7 +111,7 @@ save_store
     sta sv_buf+2+SV_HS,x
     dex
     bpl .b
-    lda reached
+    lda #NTRACKS
     sta sv_buf+2+SV_HS+SV_BEST
     lda level
     sta sv_buf+3+SV_HS+SV_BEST

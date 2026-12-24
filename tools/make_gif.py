@@ -28,7 +28,7 @@ def film(clip, sym, tmp):
     track, driver, first, last = clip
     d = tmp / f"clip{track}"
     d.mkdir()
-    s = [f"290 poke {sym['reached']:x} 06", f"290 poke {sym['ups']:x} 02 01 02 01"]
+    s = [f"290 poke {sym['ups']:x} 02 01 02 01"]
     start = 300
     if track:
         s += [f"290 poke {sym['ttrack']:x} {track - 1:02x}", "300 press P1 Button 1", "304 release P1 Button 1"]
