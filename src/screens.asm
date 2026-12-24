@@ -23,6 +23,7 @@ J_PAUSE = 64
 J_RESET = 128
 CREDITS = 2                 ; in reserve: three tries in all
 NTRACKS = 6
+MAXOIL = 4                  ; a fifth makes Neon Cross late too often
 
     SUBROUTINE
 read_input

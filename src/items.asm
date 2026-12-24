@@ -156,15 +156,19 @@ items_setup
     sta oil_imm,x
     dex
     bpl .i
-    ; oil: more in later rounds, and clear of the pads and each other
-    lda T_OIL
-    clc
-    adc round
-    cmp #4
-    bcc .o3
-    lda #3
-.o3
-    sta oils
+    ; oil: one more for every six wins, and clear of the pads and each other
+    ldx T_OIL
+    lda wins
+.six
+    cpx #MAXOIL
+    bcs .max
+    sec
+    sbc #6
+    bcc .max
+    inx
+    bne .six
+.max
+    stx oils
     ldx #0
 .o
     cpx oils
@@ -360,13 +364,19 @@ items_step
 .oil
     cpy oils
     bcs .wind
-    lda oil_x,y
-    sta t2
-    lda oil_y,y
-    sta t3
-    sty t4
-    jsr near5
-    ldy t4
+    lda car_xh,x            ; near5, but quicker: it's a long list late in a career
+    sec
+    sbc oil_x,y
+    clc
+    adc #5
+    cmp #11
+    bcs .no
+    lda car_yh,x
+    sec
+    sbc oil_y,y
+    clc
+    adc #5
+    cmp #11
     bcs .no
     lda car_sph,x           ; fast enough to slide
     cmp #6
@@ -638,14 +648,20 @@ items_low
     beq .noil
 .o
     dex
+    lda oil_y,x             ; above or below the screen, as most are: no more to do
+    sta wy
+    clc
+    adc rowk
+    cmp #120
+    bcs .oo
     stx t7
     lda oil_x,x
     sta wx
-    lda oil_y,x
-    sta wy
     lda #IMG_OIL
     jsr draw_img
     ldx t7
+.oo
+    cpx #0
     bne .o
 .noil
     ldx #3
@@ -653,10 +669,14 @@ items_low
     stx t7
     lda it_wait,x
     bne .np
-    lda it_x,x
-    sta wx
     lda it_y,x
     sta wy
+    clc
+    adc rowk
+    cmp #120
+    bcs .np
+    lda it_x,x
+    sta wx
     ldx t7
     lda it_kind,x
     beq .w

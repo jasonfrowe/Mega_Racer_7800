@@ -27,7 +27,7 @@ def run(track, args, sym, out):
     a = lambda n: f"{sym[n]:x}"
     d = out / f"track{track}"
     d.mkdir(parents=True, exist_ok=True)
-    s = [f"290 poke {a('ttrack')} {track - 1:02x}", f"290 poke {a('level')} {args.level:02x}", f"290 poke {a('round')} {args.round:02x}",
+    s = [f"290 poke {a('ttrack')} {track - 1:02x}", f"290 poke {a('level')} {args.level:02x}", f"290 poke {a('round')} {args.round:02x}", f"290 poke {a('wins')} {6 * args.round:02x}",
          f"290 poke {a('ups')} " + " ".join([f"{args.ups:02x}"] * 4), "300 press P1 Button 1", "304 release P1 Button 1", f"340 poke {a('autopilot')} 01"]
     seconds = args.seconds or LENGTH[track - 1]
     end = 340 + seconds * 60

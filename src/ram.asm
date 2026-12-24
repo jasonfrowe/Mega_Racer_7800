@@ -206,8 +206,8 @@ it_y        ds 4
 it_kind     ds 4
 it_wait     ds 4
 oils        ds 1
-oil_x       ds 3
-oil_y       ds 3
+oil_x       ds MAXOIL
+oil_y       ds MAXOIL
 oil_imm     ds NCAR
 puff_x      ds 6
 puff_y      ds 6

@@ -420,8 +420,8 @@ u5 .byte "RACE!",0
 up_lo .byte <u0,<u1,<u2,<u3,<u4,<u5
 up_hi .byte >u0,>u1,>u2,>u3,>u4,>u5
 h0 .byte "      MORE TOP SPEED      ",0
-h1 .byte "QUICKER OUT OF THE CORNERS",0
-h2 .byte " MORE GRIP, SHORTER SKIDS ",0
+h1 .byte " QUICKER START AND EXITS  ",0
+h2 .byte " TURN TIGHTER, SKID LESS  ",0
 h3 .byte "   LONGER, STRONGER DRS   ",0
 h4 .byte "    WRENCHES FOR POINTS   ",0
 h5 .byte "      ON TO THE GRID      ",0

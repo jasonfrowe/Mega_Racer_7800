@@ -3,7 +3,7 @@
 ; ===========================================================================
 
 DRS_FULL    = 240
-DRS_TIME    = 150           ; frames, and 20 for each turbo
+DRS_TIME    = 150           ; frames, and 10 for each turbo
 BOOST_TIME  = 32
 WAIT_FRAMES = 44            ; the wreck burns
 FLY_FRAMES  = 32            ; then the helicopter carries it (a power of 2)
@@ -502,12 +502,11 @@ drs_go
     rts
 
     SUBROUTINE
-drs_time                    ; 150, and 20 a turbo
+drs_time                    ; 150, and 10 a turbo
     lda ups+3
     asl
     asl
     adc ups+3
-    asl
     asl
     adc #DRS_TIME
     rts
@@ -588,21 +587,20 @@ drs_step
 .no
     dey
     bne .o
-    ; the engine: 256, and 7 an upgrade
+    ; the engine: 256, and 13 an upgrade, 5%
     lda ups
     asl
+    adc ups
     asl
     asl
-    sec
-    sbc ups
+    adc ups
     sta t0
     lda drs_timer
     beq .off
     dec drs_timer
-    lda ups+3               ; open: 72 more, and 6 a turbo
+    lda ups+3               ; open: 72 more, and 3 a turbo
     asl
     adc ups+3
-    asl
     adc #72
     adc t0
     sta car_accl
@@ -627,8 +625,11 @@ drs_step
     ldy ups+3
     cpy #2
     bcc .add
+    sta t1                  ; from the second turbo, one more every other frame
+    lda tick
+    and #1
     clc
-    adc #1
+    adc t1
 .add
     clc
     adc drs_charge
@@ -959,9 +960,9 @@ race_step
 .gear
     cpx #0
     bne .dn
-    lda car_sph             ; a low gear: 22 an upgrade, below 2640
+    lda car_sph             ; a low gear: 55 an upgrade, below 3328
     bmi .g1
-    cmp #10
+    cmp #13
     bcs .dn
 .g1
     ldy ups+1
@@ -1057,7 +1058,7 @@ race_step
     jmp items_step
 
 half_of    .byte 0,0,1,1
-gear_power .byte 0,22,44,66,88
+gear_power .byte 0,55,110,165,220
 
     SUBROUTINE
 wrong_way
@@ -1105,10 +1106,18 @@ effects
     bne .sl
     lda drs_timer
     bne .fire
+    lda ups+1               ; a good gearbox spins the wheels off the line
+    beq .sl
+    lda car_gas
+    beq .sl
+    lda car_sph
+    cmp #7
+    bcc .smoke
 .sl
     lda car_slide,x
     cmp #5
     bcc .nosmoke
+.smoke
     lda #0
     beq .puff
 .fire

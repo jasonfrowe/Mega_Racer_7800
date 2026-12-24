@@ -58,6 +58,17 @@ car_update
     bcc .rt
     lda #16
 .rt
+    cpx #0                  ; the row for its tyres
+    bne .par
+    ldy autopilot
+    bne .par
+    ldy ups+2
+    bpl .row
+.par
+    ldy #2
+.row
+    clc
+    adc turn_row,y
     tay
     lda rate_lo,y
     sta M_A

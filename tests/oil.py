@@ -23,12 +23,12 @@ def start(sym, track, k, out):
     d.mkdir()
     f = 300 + 7 * k
     a = lambda n: f"{sym[n]:x}"
-    lines = [f"290 poke {a('ttrack')} {track - 1:02x}", f"290 poke {a('round')} 02", f"{f} press P1 Button 1", f"{f + 4} release P1 Button 1"]
-    lines += [f"{f + 90} peek {a('oils')} 7", f"{f + 92} exit"]
+    lines = [f"290 poke {a('ttrack')} {track - 1:02x}", f"290 poke {a('wins')} 0c", f"{f} press P1 Button 1", f"{f + 4} release P1 Button 1"]
+    lines += [f"{f + 90} peek {a('oils')} 9", f"{f + 92} exit"]
     (d / "script.txt").write_text("\n".join(lines) + "\n")
     subprocess.run([str(ROOT / "tests/run.sh"), str(d / "script.txt"), str(d), "20"], capture_output=True)
     v = [int(x, 16) for x in re.search(rf"^\d+ {sym['oils']:04x} (.*)$", (d / "log.txt").read_text(), re.M | re.I)[1].split()]
-    return [(v[1 + i] * 2 + 1, v[4 + i] * 2 + 1) for i in range(v[0])]
+    return [(v[1 + i] * 2 + 1, v[5 + i] * 2 + 1) for i in range(v[0])]
 
 
 def lane(track, slick):

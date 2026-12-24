@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""What each step of each upgrade does, measured in play, headless: tests/garage.py
+
+Holds the gas down on Mega Oval, with 0 to 4 steps of one part, and reads the car. Fails if a step makes no difference."""
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tests"))
+from race import symbols  # noqa: E402
+
+PARTS = ("engine", "gearbox", "tyres", "turbo")
+
+
+def run(sym, out, part, n):
+    d = out / f"{PARTS[part]}{n}"
+    d.mkdir()
+    a = lambda s: f"{sym[s]:x}"
+    ups = ["00"] * 4
+    ups[part] = f"{n:02x}"
+    s = ["300 press P1 Button 1", "304 release P1 Button 1", f"320 poke {a('ups')} {' '.join(ups)}", "330 press P1 Button 1"]
+    if part == 2:           # at speed, the wheel hard over
+        s += ["560 press P1 Right"]
+    if part == 3:           # a full bar, opened
+        s += [f"560 poke {a('drs_charge')} f0", "562 press P1 Up", "568 release P1 Up"]
+    for f in range(480, 900, 2):
+        s += [f"{f} peek {a(v)} {k}" for v, k in (("clock", 2), ("car_spl", 1), ("car_sph", 1), ("car_accl", 1), ("car_hh", 1), ("car_hl", 1), ("drs_timer", 1), ("drs_charge", 1))]
+    (d / "s.txt").write_text("\n".join(s + ["901 exit"]) + "\n")
+    subprocess.run([str(ROOT / "tests/run.sh"), str(d / "s.txt"), str(d), "20"], capture_output=True)
+    log = {}
+    name = {f"{sym[v]:04x}": v for v in ("clock", "car_spl", "car_sph", "car_accl", "car_hh", "car_hl", "drs_timer", "drs_charge")}
+    for line in (d / "log.txt").read_text().splitlines():
+        w = line.split()
+        if len(w) > 2 and w[1] in name:
+            log.setdefault(name[w[1]], {})[int(w[0])] = [int(x, 16) for x in w[2:]]
+    clock = {f: v[0] + 256 * v[1] for f, v in log["clock"].items()}
+    speed = {f: log["car_spl"][f][0] + 256 * (log["car_sph"][f][0] - (256 if log["car_sph"][f][0] > 127 else 0)) for f in clock}
+    at = lambda t: min(f for f in clock if clock[f] >= t)
+    if part == 0:
+        return [log["car_accl"][at(20)][0]]
+    if part == 1:
+        return [speed[at(20)], speed[at(40)]]
+    if part == 2:
+        h = lambda f: log["car_hl"][f][0] + 256 * log["car_hh"][f][0]
+        return [((h(582) - h(572)) & 0xFFFF) * 360 / 65536 / 10]
+    timer = [v[0] for v in log["drs_timer"].values()]
+    fill = [log["drs_charge"][f][0] for f in sorted(clock) if f > 570 and log["drs_timer"][f][0] == 0]
+    rate = max((b - a) for a, b in zip(fill, fill[20:])) / 40 if len(fill) > 20 else -1
+    return [max(timer), max(v[0] for v in log["car_accl"].values()), rate]
+
+
+def main():
+    sym, out = symbols(), Path(tempfile.mkdtemp())
+    jobs = [(p, n) for p in range(4) for n in range(5)]
+    with ThreadPoolExecutor(8) as ex:
+        got = dict(zip(jobs, ex.map(lambda j: run(sym, out, *j), jobs)))
+    good = True
+    for p, what in enumerate(("more power than 256", "speed after 20 and 40 frames", "degrees a frame, flat out", "frames open, more power, fill a frame")):
+        rows = [got[p, n] for n in range(5)]
+        ok = all(b[0] > a[0] for a, b in zip(rows, rows[1:]))
+        good &= ok
+        print(f"{'ok    ' if ok else 'FAILED'} {PARTS[p]:8} {what}: " + "  ".join("/".join(f"{x:.4g}" for x in r) for r in rows))
+    sys.exit(not good)
+
+
+if __name__ == "__main__":
+    main()

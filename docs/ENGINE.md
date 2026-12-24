@@ -60,7 +60,7 @@ no slower. `lag_frames` counts those.
 
 The math unit turns a vector by an angle in one go, and gives a vector's length and direction. A frame of a car:
 
-1. Steer: the turn depends on the speed.
+1. Steer: the turn depends on the speed, and in your car on its tyres: 85% of the rivals' at first, 116% with all four sets.
 2. Turn the velocity into the car's frame: forward and sideways. The tyres take a share of the sideways part. That share is
    the car's grip; on oil it's next to nothing. The engine adds to the forward part.
 3. Turn it back and move.
