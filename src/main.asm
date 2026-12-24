@@ -60,6 +60,7 @@ END_8000 = .
     ORG $D000
     include "hud.asm"
     include "screens.asm"
+    include "save.asm"
     include "sound.asm"
     include "gen/music.asm"
 

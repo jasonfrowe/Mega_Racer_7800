@@ -77,6 +77,7 @@ joy         ds 1    ; bits: 0 up 1 down 2 left 3 right 4 button 1 5 button 2 6 s
 joyold      ds 1
 joyhit      ds 1    ; just pressed
 ink         ds 1    ; text
+sk_scr      ds 1    ; the SaveKey's bits
 ZP_END = .
     if . > $B0
         echo "zero page overflows"
@@ -244,6 +245,7 @@ digits      ds 5
 best_l      ds 6    ; lap records
 best_h      ds 6
 rl          ds 1    ; rubber banding scratch
+sv_buf      ds 53   ; what goes to the SaveKey (save.asm)
 VARS2_END = .
     if . > $2800
         echo "variables at $2700 overflow by", [. - $2800]d

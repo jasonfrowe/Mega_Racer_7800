@@ -23,7 +23,8 @@ prints what's free.
 
 ## The picture
 
-160A, over 243 lines: 8 blank, two rows of HUD, 2 blank, 209 of playfield, 8 blank.
+160A, over 243 lines: 11 blank, two rows of HUD, 2 blank, 209 of playfield, 5 blank. The browser's emulator
+doesn't show the first ten or so, and nor do some TVs.
 
 The world is 512 x 384 pixels: 24 rows of 16 lines. The playfield is 14 zones over rows of the world. Zone 1 is short, and so
 shows the bottom of its row; zone 14 shows the top of its row, so its pictures point some pages further on.

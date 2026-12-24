@@ -528,17 +528,34 @@ pause_step
 .r
     rts
 
-; the race goes on; the AI drives you home
+; the race goes on, and the AI drives you round, for as long as you like to watch. A
+; button goes on to the results: a new press, not the one you came home with
+FIN_WAIT = 30
     SUBROUTINE
 fin_step
     jsr race_step
+    lda st_t                ; your place and PRESS FIRE, by turns
+    bne .n0
+    lda r_place
+    clc
+    adc #MSG_WIN-1
+    bne .msg
+.n0
+    cmp #128
+    bne .n1
+    lda #MSG_FIRE
+.msg
+    ldy #255
+    jsr message
+.n1
+    lda st_t+1
+    bne .on
     lda st_t
-    cmp #200
-    bcs .go
-    cmp #60
+    cmp #FIN_WAIT
     bcc .r
+.on
     lda joyhit
-    and #J_B1
+    and #J_B1|J_B2
     bne .go
 .r
     rts
@@ -595,38 +612,3 @@ engine_sound
     lda #3
     sta eng_v
     rts
-
-; ---------------------------------------------------------------------------
-; What's kept. For now, only while the console is on (docs/ROADMAP.md: the SaveKey).
-    SUBROUTINE
-save_init
-    lda #1
-    sta level
-    sta reached
-    lda #0
-    sta ttrack
-    sta demo
-    ldx #5
-.h
-    lda hs0_l,x
-    sta hs_score,x
-    lda hs0_h,x
-    sta hs_score+6,x
-    lda hs0_a,x
-    sta hs_name,x
-    lda hs0_b,x
-    sta hs_name+6,x
-    lda hs0_c,x
-    sta hs_name+12,x
-    lda hs0_w,x
-    sta hs_wins,x
-    dex
-    bpl .h
-save_store
-    rts
-hs0_l .byte <1200,<1000,<800,<600,<400,<200
-hs0_h .byte >1200,>1000,>800,>600,>400,>200
-hs0_a .byte "RAZVGO"
-hs0_b .byte "PCIEAI"
-hs0_c .byte "MEPESL"
-hs0_w .byte 6,5,4,3,2,1

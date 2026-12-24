@@ -1,0 +1,25 @@
+{
+  "slug": "megaracer",
+  "title": "Mega Racer 7800",
+  "title_accent": "7800",
+  "tagline": "Six tracks, three rivals and a garage: an Atari 7800 racer for the AstroCart",
+  "rom": "build/Mega_Racer_7800.a78",
+  "build": "python3 tools/build.py",
+  "ready": "Left and right pick the track, up and down the level; Z starts. Click or press a key for sound.",
+  "controls": [
+    ["Steer", "[←] [→]"],
+    ["Gas", "hold [Z]"],
+    ["Brake, then reverse", "hold [X]"],
+    ["DRS, when it says READY!", "[↑]"],
+    ["Call the helicopter, if you're stuck", "hold [↓]"],
+    ["Pause / back to the title", "[F4] / [F3]"],
+    ["On the title: the track / the level", "[←] [→] / [↑] [↓]"]
+  ],
+  "about": [
+    "Win the race to go on to the next track; anything less costs one of your three credits. Pick up wrenches on the road and spend them in the garage on the engine, gearbox, tyres and turbo. Watch out for oil, tornadoes, and the gate that shuts across the shortcut.",
+    "Built for the AstroCart: its math unit gives all four cars real grip and drift, and its two POKEY chips play the music. High scores, lap records and the tracks you've reached are kept in the browser, as on a SaveKey.",
+    "A port of <a href=\"https://github.com/jasonfrowe/RPMegaRacer\">RP Mega Racer</a> for the RP6502 Picocomputer."
+  ],
+  "repo": "https://github.com/jasonfrowe/Mega_Racer_7800",
+  "image": "docs/dust_devil.png"
+}

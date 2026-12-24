@@ -13,10 +13,11 @@ python3 tools/fixbranches.py                    when dasm says a branch is out o
 tools/play.sh                                   play it
 python3 tests/race.py                           AI races on all six tracks, headless (30 s)
 python3 tests/flow.py OUT                       every screen, headless, with pictures in OUT (12 s)
+python3 tests/save.py                           the SaveKey, over five runs of the emulator (15 s)
 tests/run.sh SCRIPT OUT [SECONDS]               any script for tools/emu/play.lua, headless
 ```
 
-Run both tests after a change to the code, and look at the pictures: `race.py --out DIR --snaps` takes some too. They need
+Run all three tests after a change to the code, and look at the pictures: `race.py --out DIR --snaps` takes some too. They need
 the a7800 fork in `~/Software/a7800` (`EMU` to change that). macOS has no `timeout`, and a command that reads the
 terminal hangs: give the emulator `< /dev/null`.
 
@@ -33,8 +34,10 @@ terminal hangs: give the emulator `< /dev/null`.
 | `src/hud.asm` | text and the HUD |
 | `src/screens.asm` | the title and the race's states |
 | `src/text.asm` | results, garage, game over, scores: in the switched bank, so they can't see a track |
+| `src/save.asm` | what's kept on a SaveKey |
 | `src/sound.asm` | the music player (from Super Mega Pinball 7800) and effects |
 | `src/gen/` | made by the tools, and committed so that a build needs no numpy |
+| `web/game.json` | the browser version's page (js7800_astrocart's `player/README.md`); a push to main puts it on GitHub Pages |
 | `tools/track_specs.py` | the tracks and their looks, as in the original |
 
 ## Rules
@@ -48,4 +51,5 @@ terminal hangs: give the emulator `< /dev/null`.
 - A picture in the world is one strip of 16 lines, or two with `draw_tall`. `tools/sprites.py` checks.
 - The physics' numbers are the original's in other units (`docs/ENGINE.md`). If the driving feels wrong, compare with its
   `src/car.c`.
+- Call `save_store` only between screens: it takes 2 or 3 frames. If what's saved changes shape, change the "MR" too.
 - In public files, link the cartridge as https://github.com/jasonfrowe/Atari_AstroCart_v4.

@@ -29,6 +29,7 @@ def header(size):
     h[49:53] = size.to_bytes(4, "big")
     h[53:55] = (0x044A).to_bytes(2, "big")      # SuperGame, ROM at $4000, POKEYs at $0440 and $0450
     h[55] = h[56] = 1                           # joysticks
+    h[58] = 2                                   # a SaveKey in port 2
     h[59:62] = b"ACM"                           # the AstroCart's math unit
     h[67] = 3                                   # and for emulators that read v4: POKEYs
     h[100:128] = b"ACTUAL CART DATA STARTS HERE"

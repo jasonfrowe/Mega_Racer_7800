@@ -474,6 +474,7 @@ MSG_WIN     = 8
 MSG_2ND     = 9
 MSG_3RD     = 10
 MSG_4TH     = 11
+MSG_FIRE    = 12
     SUBROUTINE
 message
     tax
@@ -549,5 +550,5 @@ m8 .byte "*** YOU WIN! ***",0
 m9 .byte "SECOND - SO CLOSE!",0
 m10 .byte "THIRD PLACE",0
 m11 .byte "LAST PLACE",0
-msg_lo .byte <m0,<m1,<m2,<m3,<m4,<m5,<m6,<m7,<m8,<m9,<m10,<m11
-msg_hi .byte >m0,>m1,>m2,>m3,>m4,>m5,>m6,>m7,>m8,>m9,>m10,>m11
+msg_lo .byte <m0,<m1,<m2,<m3,<m4,<m5,<m6,<m7,<m8,<m9,<m10,<m11,<s_fire
+msg_hi .byte >m0,>m1,>m2,>m3,>m4,>m5,>m6,>m7,>m8,>m9,>m10,>m11,>s_fire

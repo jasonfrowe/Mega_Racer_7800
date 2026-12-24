@@ -20,7 +20,7 @@ CHARBASE = $34
 OFFSET   = $38
 CTRL     = $3C
 SWCHA    = $280
-CTLSWA   = $281
+SWACNT   = $281
 SWCHB    = $282
 CTLSWB   = $283
 

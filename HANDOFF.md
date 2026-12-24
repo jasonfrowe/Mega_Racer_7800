@@ -1,25 +1,28 @@
 # Handoff
 
-2026-12-24. The game is complete and can be played from the title to the high scores, in the a7800 fork. **It has not been run
-on a real console.**
+2026-12-24. The game is complete, from the title to the high scores. Jason has played it on a real console and says it plays
+very well. Since then: the race stays up after the flag until a button is pressed, a SaveKey, and a browser version.
 
-## What has been checked
+## What has been checked, in the emulator
 
 - `tests/race.py`: with the AI in all four cars, five laps on each of the six tracks. Everyone finishes. Tracks 1-4 have no late
-  frames; Neon Cross has 28 of 3926, Caldera 80 of 5214.
-- The same at the hardest (`--level 2 --round 2 --ups 4`): tracks 1-5 pass, but **Caldera fails**, with 2.4% of its frames late.
-  The limit is 2%. In play your own car has no AI to run, so it should do a little better.
-- `tests/flow.py`: title, race, pause, results, garage, an upgrade, the next track, game over, initials, scores.
-- The title music's notes, from a recording. Nobody has listened to the music or the effects.
+  frames; Neon Cross has 82 of 4277 (1.9%), Caldera 101 of 5717 (1.8%). The limit is 2%, so there's little room left on those.
+- At the hardest (`--level 2 --round 2 --ups 4`): all pass but **Neon Cross, which fails** with 2.2% late (96 of 4276). Caldera
+  has 0.9%; it was the one that failed before. In play your own car has no AI to run, so it should do a little better.
+- `tests/flow.py`: title, race, pause, home with the button held, results, garage, an upgrade, the next track, game over,
+  initials, scores.
+- 20 minutes of the cars going round after the flag, on three tracks: the score, credits, places and times stay as they were.
+- The browser version, in Chrome: a race, and a save that's there after a reload.
+- `tests/save.py`: a blank SaveKey, one that was written, a damaged one, and that nothing else on it changes.
 
 ## What hasn't
 
-- How it feels to drive. The numbers are the original's, but only the AI and scripts have driven it. The steering eases over in
-  five frames (`player_drive`), which is a guess.
-- How hard the rivals are to beat.
-- Real hardware: holey DMA with a 144K cart, the math unit at speed, and two-button joysticks. Button 1 is `INPT1`.
+- The picture is 3 lines lower than in the version that was played on the console, because the browser cut off the top of the
+  HUD. The last interrupt is at line 241 now.
+- The SaveKey on a real console. The driver is the one Cosmic Arc II and Sheepdog 7800 use.
+- Its address, `$7A40-$7A7F`, isn't reserved in AtariAge's list.
 - PAL. The header says NTSC.
 
 ## Next
 
-`docs/ROADMAP.md`. First, somebody should play it.
+`docs/ROADMAP.md`.

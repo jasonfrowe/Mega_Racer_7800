@@ -12,6 +12,8 @@ music.
 | ![Dust Devil](docs/dust_devil.png) | ![Dockside](docs/dockside.png) | ![Frostbite](docs/frostbite.png) |
 | ![Neon Cross](docs/neon_cross.png) | ![Caldera](docs/caldera.png) | ![The garage](docs/garage.png) |
 
+**[Play it in your browser](https://jasonfrowe.github.io/Mega_Racer_7800/)**
+
 ## Playing
 
 | | |
@@ -37,14 +39,17 @@ On the title, Left and Right choose the track, of those you've reached, and Up a
 - **Walls** are safe to scrape along. Hit one head on at speed and the car blows up; a helicopter puts you back on the road.
 - **EASY** pays half the points for a finish, **EXPERT** double.
 
-High scores and lap records last until the console is switched off.
+After the flag the cars keep going round. Press a button for the results.
+
+High scores, lap records, the tracks you've reached and the level are kept on a **SaveKey** or AtariVox in the second port. Without
+one, they last until the console is switched off.
 
 ## What it needs
 
 An AstroCart, or an emulator that has its math unit and both POKEYs (`$0440` and `$0450`): the ROM won't do anything useful
 without them. It's a 144K SuperGame image, NTSC, for a two-button joystick.
 
-So far it has only been run in an emulator, not on a real console.
+It has been played on a real console, though the SaveKey hasn't been tried on one yet.
 
 ## How it works
 
@@ -76,6 +81,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ## Credits
 
 Game, original and port: Jason F. Rowe. It was inspired by Super Sprint and Micro Machines. dasm and 7800sign come with
-[7800basic](https://github.com/7800-devtools/7800basic); their licences are beside them.
+[7800basic](https://github.com/7800-devtools/7800basic); their licences are beside them. The
+SaveKey's driver, `src/i2c7800.inc`, is Alex Herbert's, from 7800basic, with Mike Saarna's changes for the 7800.
 
 GNU General Public License v3: see [LICENSE](LICENSE).

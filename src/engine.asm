@@ -1,8 +1,8 @@
 ; ===========================================================================
 ; Display engine: the track, scrolling both ways, under a HUD.
 ;
-; Lines: 8 blank, the HUD (two rows of 8), 2 blank, the playfield (209), 8
-; blank. The playfield is 14 zones over rows of 16 lines: zone 1 the last 16-f
+; Lines: 11 blank (a TV, or the browser's emulator, may not show those), the HUD
+; (two rows of 8), 2 blank, the playfield (209), 5 blank. The playfield is 14 zones over rows of 16 lines: zone 1 the last 16-f
 ; lines of row R0, zones 2-13 whole rows, zone 14 the first f+1 lines of row
 ; R0+13, where the view's top line is camy = 16 R0 + f. MARIA counts a zone's
 ; lines down to 0, so zone 1 shows the bottom of its row as it is; zone 14's
@@ -106,7 +106,7 @@ pal_cars                    ; 3: things; 4-7: the cars
     .byte $C8,$0F,$00
 
 dll_race
-    .byte $07,>emptydl,<emptydl
+    .byte $0A,>emptydl,<emptydl
     .byte $07,>huddl,<huddl
     .byte $07,>[huddl+12],<[huddl+12]
     .byte $81,>emptydl,<emptydl     ; a DLI comes as its zone begins
@@ -114,7 +114,7 @@ dll_race
     .byte $4F,>emptydl,<emptydl
     REPEND
     .byte $4F,>emptydl,<emptydl
-    .byte $83,>emptydl,<emptydl     ; the bottom. The last DLI must come before line 243
+    .byte $82,>emptydl,<emptydl     ; the bottom. The last DLI must come before line 243
     .byte $8F,>emptydl,<emptydl
     .byte $0F,>emptydl,<emptydl
 DLL_LEN = . - dll_race

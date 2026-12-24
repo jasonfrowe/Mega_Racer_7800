@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tests"))
 from race import symbols  # noqa: E402
 
-TITLE, COUNT, RACE, _, PAUSE, RESULT, SHOP, OVER, SCORES = range(9)
+TITLE, COUNT, RACE, FIN, PAUSE, RESULT, SHOP, OVER, SCORES = range(9)
 
 
 def script(sym, won):
@@ -46,8 +46,14 @@ def script(sym, won):
     do(1, poke("autopilot", 1), poke("r_done", *laps), poke("r_lap", *laps), poke("r_progh", *(3 if x else 0 for x in laps)), poke("score", 0xD0, 7))
     if not won:
         do(60 * 14, poke("r_done", 4), poke("r_lap", 4), poke("credits", 1))
-    do(60 * (14 if won else 17), poke("autopilot", 0))
-    expect(RESULT)
+    # home with the button held: the race stays up, however long, until it's let go and pressed again
+    do(60 * 8, "press P1 Button 1")
+    do(60 * (6 if won else 9), poke("autopilot", 0))
+    do(60 * 6); expect(FIN)
+    do(1, "release P1 Button 1")
+    do(60 * 2); expect(FIN)
+    tap(); do(20); expect(RESULT)
+    do(20)
     tap()
     if won:
         do(20, poke("wrenches", 30)); expect(SHOP)

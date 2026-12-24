@@ -286,6 +286,10 @@ result_enter
     INK INK3
     MAT 24,15
     TXT s_fire
+    lda record
+    beq .ns
+    jsr save_store
+.ns
     jmp show
 
 prizes  .byte 4,2,1,1

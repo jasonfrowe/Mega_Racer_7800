@@ -836,7 +836,8 @@ cut_check
     jmp .off
     lda r_wp,x
     cmp T_GATEB
-    bcs .off
+    bcc *+5
+    jmp .off
     lda car_xh,x
     sec
     sbc T_GATEX
@@ -887,6 +888,8 @@ cut_check
     sta r_idle,x
     sta r_thru,x
     cpx #0
+    bne .r
+    lda r_fin               ; not when it's only the AI, going round after the race
     bne .r
     lda #25
     jsr points
@@ -1061,6 +1064,7 @@ wrong_way
     lda r_out
     ora car_slip
     ora autopilot
+    ora r_fin
     bne .ok
     lda car_sph
     bmi .ok
