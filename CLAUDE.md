@@ -14,6 +14,7 @@ tools/play.sh                                   play it
 python3 tests/race.py                           AI races on all six tracks, headless (30 s)
 python3 tests/flow.py OUT                       every screen, headless, with pictures in OUT (12 s)
 python3 tests/save.py                           the SaveKey, over five runs of the emulator (15 s)
+.venv/bin/python tools/make_gif.py               film docs/mega_racer.gif, for the README and the forums (10 s)
 tests/run.sh SCRIPT OUT [SECONDS]               any script for tools/emu/play.lua, headless
 ```
 

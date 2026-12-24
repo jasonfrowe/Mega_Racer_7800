@@ -5,14 +5,14 @@ A top-down racer for the **Atari 7800**: six tracks, three rivals, a garage. It'
 **[AstroCart](https://github.com/jasonfrowe/Atari_AstroCart_v4)**: its math unit does the driving, and two POKEYs play the
 music.
 
-![The title](docs/title.png)
+[![Mega Racer 7800: click to play it in your browser](docs/mega_racer.gif)](https://jasonfrowe.github.io/Mega_Racer_7800/)
+
+**[Play it in your browser](https://jasonfrowe.github.io/Mega_Racer_7800/)**
 
 | | | |
 |---|---|---|
 | ![Dust Devil](docs/dust_devil.png) | ![Dockside](docs/dockside.png) | ![Frostbite](docs/frostbite.png) |
 | ![Neon Cross](docs/neon_cross.png) | ![Caldera](docs/caldera.png) | ![The garage](docs/garage.png) |
-
-**[Play it in your browser](https://jasonfrowe.github.io/Mega_Racer_7800/)**
 
 ## Playing
 
