@@ -1,0 +1,7 @@
+build/
+.venv/
+cfg/
+snap/
+nvram/
+__pycache__/
+.DS_Store

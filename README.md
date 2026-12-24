@@ -1,0 +1,81 @@
+# Mega Racer 7800
+
+A top-down racer for the **Atari 7800**: six tracks, three rivals, a garage. It's a port of
+[RP Mega Racer](https://github.com/jasonfrowe/RPMegaRacer) from the RP6502 Picocomputer, built for the
+**[AstroCart](https://github.com/jasonfrowe/Atari_AstroCart_v4)**: its math unit does the driving, and two POKEYs play the
+music.
+
+![The title](docs/title.png)
+
+| | | |
+|---|---|---|
+| ![Dust Devil](docs/dust_devil.png) | ![Dockside](docs/dockside.png) | ![Frostbite](docs/frostbite.png) |
+| ![Neon Cross](docs/neon_cross.png) | ![Caldera](docs/caldera.png) | ![The garage](docs/garage.png) |
+
+## Playing
+
+| | |
+|---|---|
+| Left / Right | steer |
+| Button 1 | gas |
+| Button 2 | brake, then reverse |
+| Up | DRS, when it says READY! |
+| Down, held | call the helicopter, if you're stuck |
+| Pause | pause |
+| Reset | back to the title |
+
+On the title, Left and Right choose the track, of those you've reached, and Up and Down the level.
+
+- **Win to go on.** Each race is five laps. The winner goes on to the next track; anyone else loses one of three credits.
+  After the sixth track they come round again, with faster rivals and more oil.
+- **DRS** is extra power for a few seconds. It charges behind the leader, and much faster close behind another car.
+- **Pickups**: wrenches to spend in the garage, coins for 500 points, canisters that fill your DRS.
+- **The garage**: spend wrenches on the engine, gearbox, tyres and turbo, or cash them in for points.
+- **Boost pads** push any car that crosses one. **Oil** spins it. So does the **tornado** on Dust Devil and Caldera, which goes the
+  wrong way round.
+- **The gate** on Frostbite and Caldera opens and shuts across a shortcut, worth 250 points. Rivals take it too.
+- **Walls** are safe to scrape along. Hit one head on at speed and the car blows up; a helicopter puts you back on the road.
+- **EASY** pays half the points for a finish, **EXPERT** double.
+
+High scores and lap records last until the console is switched off.
+
+## What it needs
+
+An AstroCart, or an emulator that has its math unit and both POKEYs (`$0440` and `$0450`): the ROM won't do anything useful
+without them. It's a 144K SuperGame image, NTSC, for a two-button joystick.
+
+So far it has only been run in an emulator, not on a real console.
+
+## How it works
+
+- **The math unit** turns each car's velocity into the car's own frame and back with its CORDIC, so grip and drift are two
+  multiplications. It finds the way out of a wall from a map of distances, sorts out cars that touch, steers the rivals and
+  measures how far everyone has gone. Four cars are driven like this 60 times a second.
+- **The road** is the background colour, which costs MARIA nothing. Everything else is drawn over it from up to 512 columns
+  of graphics a track, scrolling both ways.
+- **The display lists** are kept from frame to frame, and only what has moved is written again.
+
+[docs/ENGINE.md](docs/ENGINE.md) has the details.
+
+## Building
+
+You need Python 3 and [wasmtime](https://wasmtime.dev). The assembler, dasm, is in `tools/`.
+
+```
+python3 tools/build.py      # makes build/Mega_Racer_7800.a78
+tools/play.sh               # runs it in the emulator
+```
+
+The tracks, sprites and music in `src/gen/` are made by tools too. To change them:
+
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python tools/build.py --assets
+```
+
+## Credits
+
+Game, original and port: Jason F. Rowe. It was inspired by Super Sprint and Micro Machines. dasm and 7800sign come with
+[7800basic](https://github.com/7800-devtools/7800basic); their licences are beside them.
+
+GNU General Public License v3: see [LICENSE](LICENSE).
