@@ -122,6 +122,13 @@ race_setup
     sta t6
     lsr
     lsr
+    ldy track
+    cpy #3
+    bne .quarter
+    sta t0                  ; and three quarters on FROSTBITE, still the easiest after that
+    asl
+    adc t0
+.quarter
     clc
     adc t6
 .nogate
@@ -131,7 +138,7 @@ race_setup
     clc
     adc more,y
 .even
-    sta t6                  ; 31 at most, so the power stays below 256
+    sta t6                  ; 39 at most, so the power stays below 256
     asl
     clc
     adc r_skill,x
