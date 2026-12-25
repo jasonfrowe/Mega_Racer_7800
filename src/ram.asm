@@ -228,7 +228,6 @@ score       ds 2    ; in tens
 wrenches    ds 1
 ups         ds 4    ; engine, gearbox, tyres, turbo
 credits     ds 1    ; tries in reserve, after this one
-round       ds 1
 wins        ds 1
 level       ds 1    ; 0 easy, 1 normal, 2 expert
 ttrack      ds 1    ; the title's choice

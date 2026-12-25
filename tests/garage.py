@@ -2,7 +2,7 @@
 """What each step of each upgrade does, measured in play, headless: tests/garage.py
 
 Holds the gas down on Mega Oval, with 0 to 4 steps of one part, and reads the car. Fails if a step makes no difference.
-Then starts races with more and more fitted, and later times round the tracks, and checks how far on the rivals are."""
+Then starts races with more and more fitted, and after more wins, and checks how far on the rivals are."""
 import subprocess
 import sys
 import tempfile
@@ -53,12 +53,12 @@ def run(sym, out, part, n):
     return [max(timer), max(v[0] for v in log["car_accl"].values()), rate]
 
 
-def rivals(sym, out, level, rnd, ups):
+def rivals(sym, out, level, wins, ups):
     """The three rivals' power on the grid."""
-    d = out / f"rivals{level}{rnd}{sum(ups)}"
+    d = out / f"rivals{level}-{wins}-{sum(ups)}"
     d.mkdir()
     a = lambda s: f"{sym[s]:x}"
-    s = [f"290 poke {a('level')} {level:02x}", f"290 poke {a('round')} {rnd:02x}", f"290 poke {a('ups')} " + " ".join(f"{u:02x}" for u in ups),
+    s = [f"290 poke {a('level')} {level:02x}", f"290 poke {a('wins')} {wins:02x}", f"290 poke {a('ups')} " + " ".join(f"{u:02x}" for u in ups),
          "300 press P1 Button 1", "304 release P1 Button 1", f"340 peek {a('r_skill')} 4", "342 exit"]
     (d / "s.txt").write_text("\n".join(s) + "\n")
     subprocess.run([str(ROOT / "tests/run.sh"), str(d / "s.txt"), str(d), "10"], capture_output=True)
@@ -79,14 +79,14 @@ def main():
         ok = all(b[0] > a[0] for a, b in zip(rows, rows[1:]))
         good &= ok
         print(f"{'ok    ' if ok else 'FAILED'} {PARTS[p]:8} {what}: " + "  ".join("/".join(f"{x:.4g}" for x in r) for r in rows))
-    # steps ahead of a new career's rivals: one for each of yours (EASY: half), or 9 a time round, if that's more
+    # steps ahead of a new career's rivals: one for each of yours (EASY: half), or 9 for every six wins, if that's more
     fitted = ((0, 0, 0, 0), (1, 0, 0, 0), (1, 1, 1, 1), (4, 2, 1, 3), (4, 4, 4, 4))
-    jobs = [(lv, rnd, u) for lv in (0, 1, 2) for rnd in (0, 1, 3) for u in fitted]
+    jobs = [(lv, won, u) for lv in (0, 1, 2) for won in (0, 5, 6, 12, 20) for u in fitted]
     with ThreadPoolExecutor(8) as ex:
         got = dict(zip(jobs, ex.map(lambda j: rivals(sym, out, *j), jobs)))
     for lv, name in enumerate(("EASY", "NORMAL", "EXPERT")):
-        ok = all([p - q for p, q in zip(got[lv, rnd, u], got[lv, 0, fitted[0]])] == [2 * max(9 * min(rnd, 2), sum(u) if lv else sum(u) // 2)] * 3
-                 for rnd in (0, 1, 3) for u in fitted)
+        ok = all([p - q for p, q in zip(got[lv, won, u], got[lv, 0, fitted[0]])] == [2 * max(9 * min(won // 6, 2), sum(u) if lv else sum(u) // 2)] * 3
+                 for won in (0, 5, 6, 12, 20) for u in fitted)
         good &= ok
         print(f"{'ok    ' if ok else 'FAILED'} rivals on {name}: power with {', '.join(str(sum(u)) for u in fitted)} steps fitted: "
               + "  ".join("/".join(map(str, got[lv, 0, u])) for u in fitted))

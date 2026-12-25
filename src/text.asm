@@ -345,13 +345,8 @@ result_step
     lda track
     cmp #NTRACKS
     bcc .n
-    lda #0                  ; round again, against faster cars
+    lda #0                  ; back to the first
     sta track
-    lda round
-    cmp #99
-    bcs .rm
-    inc round
-.rm
     lda #250
     jsr points
 .n

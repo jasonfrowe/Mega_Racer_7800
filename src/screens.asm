@@ -274,7 +274,6 @@ title_enter
     sta ups+1
     sta ups+2
     sta ups+3
-    sta round
     sta wins
     lda #CREDITS
     sta credits

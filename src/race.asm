@@ -16,7 +16,7 @@ OUT_FLY     = 2
     ENDM
 
 ; rival_keep: how far on the rivals are, to A: one for each step your garage has
-; fitted (EASY: every other one), or 9 a time round the tracks, 18 at most, if
+; fitted (EASY: every other one), or 9 for every six wins, 18 at most, if
 ; that's more. Not both: a full garage is worth about 16 of these.
     SUBROUTINE
 rival_keep
@@ -30,19 +30,23 @@ rival_keep
     lsr
 .all
     sta t6
-    ldy round
-    cpy #3
+    ldy #0                  ; by wins, not times past CALDERA: a career may start there
+    lda wins
+    cmp #6
     bcc .r
-    ldy #2
+    iny
+    cmp #12
+    bcc .r
+    iny
 .r
-    lda round_more,y
+    lda wins_more,y
     cmp t6
     bcs .x
     lda t6
 .x
     rts
 
-round_more  .byte 0,9,18
+wins_more   .byte 0,9,18
 
 ; ---------------------------------------------------------------------------
 ; race_setup: four cars on the grid of the track that's in

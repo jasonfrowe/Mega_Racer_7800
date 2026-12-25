@@ -27,7 +27,7 @@ def run(track, args, sym, out):
     a = lambda n: f"{sym[n]:x}"
     d = out / f"track{track}"
     d.mkdir(parents=True, exist_ok=True)
-    s = [f"290 poke {a('ttrack')} {track - 1:02x}", f"290 poke {a('level')} {args.level:02x}", f"290 poke {a('round')} {args.round:02x}", f"290 poke {a('wins')} {6 * args.round:02x}",
+    s = [f"290 poke {a('ttrack')} {track - 1:02x}", f"290 poke {a('level')} {args.level:02x}", f"290 poke {a('wins')} {6 * args.round:02x}",
          f"290 poke {a('ups')} " + " ".join([f"{args.ups:02x}"] * 4), "300 press P1 Button 1", "304 release P1 Button 1", f"340 poke {a('autopilot')} 01"]
     seconds = args.seconds or LENGTH[track - 1]
     end = 340 + seconds * 60
@@ -70,7 +70,7 @@ def main():
     ap.add_argument("tracks", nargs="*", type=int)
     ap.add_argument("--out")
     ap.add_argument("--level", type=int, default=1)
-    ap.add_argument("--round", type=int, default=0)
+    ap.add_argument("--round", type=int, default=0, help="1 after six wins, 2 after twelve")
     ap.add_argument("--ups", type=int, default=0)
     ap.add_argument("--seconds", type=int, help="of racing; as long as the track needs, if not given")
     ap.add_argument("--snaps", action="store_true")
