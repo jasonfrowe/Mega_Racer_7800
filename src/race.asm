@@ -15,19 +15,34 @@ OUT_FLY     = 2
     ldx #NCAR-1
     ENDM
 
-; tune: how far on the rivals are: the round (2 at most) and the level, -1..3
+; rival_keep: how far on the rivals are, to A: one for each step your garage has
+; fitted (EASY: every other one), or 9 a time round the tracks, 18 at most, if
+; that's more. Not both: a full garage is worth about 16 of these.
     SUBROUTINE
-rival_tune
-    lda round
-    cmp #3
-    bcc .r
-    lda #2
-.r
+rival_keep
+    lda ups
     clc
-    adc level
-    sec
-    sbc #1
+    adc ups+1
+    adc ups+2
+    adc ups+3
+    ldy level
+    bne .all
+    lsr
+.all
+    sta t6
+    ldy round
+    cpy #3
+    bcc .r
+    ldy #2
+.r
+    lda round_more,y
+    cmp t6
+    bcs .x
+    lda t6
+.x
     rts
+
+round_more  .byte 0,9,18
 
 ; ---------------------------------------------------------------------------
 ; race_setup: four cars on the grid of the track that's in
@@ -53,8 +68,6 @@ race_setup
     sta drs_range
     sta heli
     sta msg_t
-    jsr rival_tune
-    sta t7
     EVERYCAR
 .car
     stx cur
@@ -86,39 +99,33 @@ race_setup
     sta r_home,x
     sta r_goal,x
     sta r_lane,x
-    ; skill: 256 + its own + 4 a track + 18 a tune
+    ; skill: 256 + its own + 4 a track + 18 a level
     lda track
     asl
     asl
     clc
     adc r_skill0,x
-    sta t0
-    lda t7
-    clc
-    adc #1
-    tay
-    lda t0
+    ldy level
     clc
     adc tune_power,y
     sta r_skill,x
-    lda #0                  ; NORMAL and EXPERT have more on the tracks that were easy
+    lda #0                  ; the rivals keep up with your garage
     cpx #0
     beq .even
-    ldy level
+    jsr rival_keep
+    ldy level               ; NORMAL and EXPERT have more on the tracks that were easy
     beq .even
     ldy track
-    lda more,y
+    clc
+    adc more,y
 .even
-    sta t6
+    sta t6                  ; 27 at most, so the power stays below 256
     asl
     clc
     adc r_skill,x
     sta r_skill,x
-    lda t7
-    clc
-    adc #1
-    tay
-    ; corner speed: 256 + its own + 32 a tune
+    ldy level
+    ; corner speed: 256 + its own + 32 a level
     lda r_pace0,x
     clc
     adc tune_turnl,y
@@ -167,10 +174,10 @@ grid_place  .byte 3,1,2,4
 r_home0     .byte 0,-5,0,5
 r_skill0    .byte 128,120,128,134
 r_pace0     .byte 10,0,10,18    ; and tune_turn, 246 at par
-tune_power  .byte -18,0,18,36,54
-tune_turnl  .byte 214,246,22,54,86
-tune_turnh  .byte 0,0,1,1,1
-tune_grip   .byte -5,0,5,10,15
+tune_power  .byte -18,0,18      ; by level
+tune_turnl  .byte 214,246,22
+tune_turnh  .byte 0,0,1
+tune_grip   .byte -5,0,5
 more        .byte 6,7,2,9,0,0 ; by track: 9 is about a level
 
 ; car_put: car X at (ax_, ay_), stopped, facing along the line's point Y

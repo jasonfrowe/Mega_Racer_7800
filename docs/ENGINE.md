@@ -79,3 +79,6 @@ runs a frame.
 `tools/racing_line.py` works out a line round each track and the speed to take it at. A rival aims at a point a little way
 along the line, in its own lane. It slows for the slowest point on the way there, goes round what's in front of it, and backs
 out if it's stuck. Their engines get up to about a tenth more or less, by how far you're behind or ahead.
+
+They also keep up with your garage. Each step you fit gives them 2/256 more power, 3/256 more corner speed and a little grip
+(on EASY, every other step). Each time round the six tracks counts as 9 steps, 18 at most. The larger of the two is used, not both.

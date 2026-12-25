@@ -7,12 +7,16 @@ very well. Since then: the race stays up after the flag until a button is presse
 
 - `tests/race.py`: with the AI in all four cars, five laps on each of the six tracks. Everyone finishes. The limit is 2% late
   frames. It depends on how the race goes, and Neon Cross is the heaviest: over 8 starts on NORMAL with four slicks it had 1.4% on
-  average. **At the hardest it fails** (`--level 2 --round 2 --ups 4`, four slicks): 2.2% on average over 16 starts, 5% in the
-  worst. Caldera has 1.6% there. In play your own car has no AI to run, so it should do a little better.
+  average. **At the hardest it has failed** (`--level 2 --round 2 --ups 4`, four slicks): 2.2% on average over 16 starts, 5% in the
+  worst. That was before the rivals kept up with the garage; one race since then had 1.1%, and passed. Caldera has 1.6% there. In play your own car has no AI to run, so it should do a little better.
 - The balance, on NORMAL, is set by Jason's races with nothing from the garage (they're in the manual). Neon Cross and Caldera felt
   right to them, and there their time was 97% of the winner's in `race.py`. The other four were too easy, at 88 to 95%: `more` in
   `src/race.asm` brings those to about 97%, on NORMAL and EXPERT but not on EASY.
-- `tests/garage.py`: every step of every upgrade makes a difference. The numbers aren't the original's any more: Jason found the
+- The rivals keep up with the garage (`rival_keep` in `src/race.asm`), because Jason found the races too easy with upgrades. The size
+  was measured with the AI in your car, given the power and grip of 0, 8 and 16 steps: on five tracks it stays about as far
+  behind the winner with all 16 as with none. On Caldera it varied more. DRS, the gearbox and the tyres' tighter
+  turns weren't in that, so they should still be an advantage. Jason hasn't played it yet.
+- `tests/garage.py`: every step of every upgrade makes a difference, and the rivals gain what they should. The numbers aren't the original's any more: Jason found the
   turbo too good (it's half what it was) and hardly noticed the others.
 - `tests/oil.py`: 8 starts on each track after 12 wins. Slicks are 128 px apart or more, and each leaves a lane of 9 px or more for
   the middle of a car. A slick more for every six wins, four at most: a fifth made more late frames.

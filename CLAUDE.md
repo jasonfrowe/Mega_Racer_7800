@@ -14,7 +14,7 @@ tools/play.sh                                   play it
 python3 tests/race.py                           AI races on all six tracks, headless (30 s)
 python3 tests/flow.py OUT                       every screen, headless, with pictures in OUT (12 s)
 python3 tests/oil.py                            race starts: the oil always leaves a way past (20 s)
-python3 tests/garage.py                         what each step of each upgrade does to the car (15 s)
+python3 tests/garage.py                         what each step of each upgrade does to the car, and to the rivals (25 s)
 python3 tests/save.py                           the SaveKey, over a dozen runs of the emulator (25 s)
 .venv/bin/python tools/make_gif.py               film docs/mega_racer.gif, for the README and the forums (10 s)
 .venv/bin/python tools/make_manual.py            the manual's pictures and PDF (25 s); --pdf after a change to its text only

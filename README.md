@@ -30,12 +30,12 @@ On the title, Left and Right choose the track, any of the six, and Up and Down t
 
 - **Win to go on.** Each race is five laps. The winner goes on to the next track; anyone else tries again. The two hearts are your
   tries in reserve: each one you use leaves an outline, and with none left, this race is your last.
-  After the sixth track they come round again, with faster rivals. Every six wins put
+  After the sixth track they come round again, and the rivals are faster by then even if your car isn't. Every six wins put
   one more oil slick on each track, up to four.
 - **DRS** is extra power for a few seconds. It charges behind the leader, and much faster close behind another car.
 - **Pickups**: wrenches to spend in the garage, coins for 500 points, canisters that fill your DRS.
 - **The garage**: spend wrenches on the engine (top speed), gearbox (a quicker start), tyres (tighter turns) and turbo (more
-  DRS), or cash them in for points.
+  DRS), or cash them in for points. Your rivals keep up: each step you fit makes them a little faster too.
 - **Boost pads** push any car that crosses one. **Oil** spins it. So does the **tornado** on Dust Devil and Caldera, which goes the
   wrong way round.
 - **The gate** on Frostbite and Caldera opens and shuts across a shortcut, worth 250 points. Rivals take it too.
