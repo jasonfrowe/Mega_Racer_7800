@@ -14,8 +14,13 @@ very well. Since then: the race stays up after the flag until a button is presse
   `src/race.asm` brings those to about 97%, on NORMAL and EXPERT but not on EASY.
 - The rivals keep up with the garage (`rival_keep` in `src/race.asm`), because Jason found the races too easy with upgrades. The size
   was measured with the AI in your car, given the power and grip of 0, 8 and 16 steps: on five tracks it stays about as far
-  behind the winner with all 16 as with none. On Caldera it varied more. DRS, the gearbox and the tyres' tighter
-  turns weren't in that, so they should still be an advantage. Jason hasn't played it yet.
+  behind the winner with all 16 as with none. DRS, the gearbox and the tyres' tighter
+  turns weren't in that. Jason's best times with a full car are in the manual: Oval, Dust Devil, Dockside and Neon Cross feel good to them
+  (Neon Cross the hardest, and the most fun), Frostbite was by far the easiest, and Caldera easy too.
+- On those two, rivals crawled through the shortcut, at half speed whatever their tuning, and slowed for the bend it misses. Now they take it at
+  `CUT_HINT` (`src/ai.asm`) by their own pace, and nearly every time the gate allows. They also keep up with the garage a quarter more there.
+  At Jason's best times, the best rival should be within about a second and a half of them on Frostbite, and half a second on Caldera; it was 3 s
+  on both. Not played yet. The Picocomputer version has the same slow shortcut (`CUT_SPEED` in its `ai.c`).
 - `tests/garage.py`: every step of every upgrade makes a difference, and the rivals gain what they should. The numbers aren't the original's any more: Jason found the
   turbo too good (it's half what it was) and hardly noticed the others.
 - `tests/oil.py`: 8 starts on each track after 12 wins. Slicks are 128 px apart or more, and each leaves a lane of 9 px or more for

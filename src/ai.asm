@@ -10,6 +10,7 @@ CUT_NO      = 0             ; not at the gate
 CUT_STAY    = 1             ; keeping to the road
 CUT_IN      = 2             ; turning in to it
 CUT_OUT     = 3             ; out of its far side
+CUT_HINT    = 96            ; the speed to take it at, as T_PV has them for the line
 
 ; clamp_lane: A (px right of the line) kept on the road at the line's point Y
     SUBROUTINE
@@ -286,10 +287,19 @@ ai_drive
     jsr on_line
     ; --- the shortcut?
     lda #0
-    sta aim                 ; 1: leaving the line
+    sta aim                 ; 1: about to leave the line; $80: off it
     lda T_GATEX
     beq .noc
     jsr shortcut
+    lda aim
+    beq .noc
+    bmi .cut                ; through it: the line's own hints are for the bend it misses
+    lda hint
+    cmp #CUT_HINT
+    bcc .noc
+.cut
+    lda #CUT_HINT
+    sta hint
 .noc
     ; --- steer for it
     lda ax_
@@ -354,14 +364,6 @@ ai_drive
     sbc t0
     sta tgt+1
 .nf
-    lda aim
-    beq .nc
-    lda tgt+1
-    cmp #8
-    bcc .nc
-    lda #8
-    sta tgt+1
-.nc
     lda hold                ; no faster than the car in the way
     cmp tgt
     lda hold+1
@@ -471,8 +473,8 @@ shortcut
     lda r_cut,x
     bne .chosen
     ldy #CUT_STAY
-    lda M_RND
-    cmp #200
+    lda M_RND               ; nearly always, if the gate allows
+    cmp #240
     bcs .ch
     lda gate_open
     bne .isopen
@@ -530,6 +532,8 @@ shortcut
     sta r_cut,x
     rts
 .go
+    lda #$80
+    sta aim
     lda T_GATEX
     clc
     adc #8
@@ -540,7 +544,7 @@ shortcut
     sta ay_+1
     rts
 .out
-    lda #1
+    lda #$80
     sta aim
     ldy T_GATEB
     lda T_PXL,y

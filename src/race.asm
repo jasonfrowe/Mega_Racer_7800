@@ -117,13 +117,21 @@ race_setup
     cpx #0
     beq .even
     jsr rival_keep
+    ldy T_GATEX             ; a quarter more where there's a shortcut: Jason won those by most
+    beq .nogate
+    sta t6
+    lsr
+    lsr
+    clc
+    adc t6
+.nogate
     ldy level               ; NORMAL and EXPERT have more on the tracks that were easy
     beq .even
     ldy track
     clc
     adc more,y
 .even
-    sta t6                  ; 27 at most, so the power stays below 256
+    sta t6                  ; 31 at most, so the power stays below 256
     asl
     clc
     adc r_skill,x

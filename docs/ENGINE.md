@@ -81,4 +81,4 @@ along the line, in its own lane. It slows for the slowest point on the way there
 out if it's stuck. Their engines get up to about a tenth more or less, by how far you're behind or ahead.
 
 They also keep up with your garage. Each step you fit gives them 2/256 more power, 3/256 more corner speed and a little grip
-(on EASY, every other step). Every six wins count as 9 steps, 18 at most. The larger of the two is used, not both.
+(on EASY, every other step). Every six wins count as 9 steps, 18 at most. The larger of the two is used, not both. On the two tracks with a shortcut they gain a quarter more.
