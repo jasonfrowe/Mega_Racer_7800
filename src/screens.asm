@@ -157,12 +157,11 @@ game_draw
     lda st_t
     cmp #60
     bcs .fin
+    jsr draw_you
     lda #80
     sta wx
     lda #26                 ; above the road
     sta wyl
-    lda #3<<5
-    sta spal
     lda #IMG_GO
     jsr draw_at
 .fin
@@ -186,12 +185,11 @@ game_draw
     jsr draw_at
     jmp eng_finish
 .count
+    jsr draw_you
     lda #80
     sta wx
     lda #26                 ; above the road
     sta wyl
-    lda #3<<5
-    sta spal
     lda st_t
     ldx #IMG_N3
     cmp #60
@@ -204,6 +202,26 @@ game_draw
     txa
     jsr draw_at
     jmp eng_finish
+
+; draw_you: which car is yours, until GO! goes. Under it, where every grid is clear.
+; Leaves spal as the numbers have it
+    SUBROUTINE
+draw_you
+    lda #3<<5
+    sta spal
+    lda car_xh
+    sta wx
+    lda st_t                ; it nods
+    lsr
+    lsr
+    lsr
+    and #1
+    clc
+    adc car_yh
+    adc #9
+    sta wy
+    lda #IMG_YOU
+    jmp draw_img
 
 ; ---------------------------------------------------------------------------
 ; blank: a black screen, while the bank and the display lists change under it. No

@@ -1,6 +1,6 @@
 # Handoff
 
-2026-12-24. The game is complete, from the title to the high scores. Jason has played it on a real console and says it plays
+2026-12-25. The game is complete, from the title to the high scores. Jason has played it on a real console and says it plays
 very well. Since then: the race stays up after the flag until a button is pressed, a SaveKey, and a browser version.
 
 ## What has been checked, in the emulator
@@ -32,6 +32,9 @@ very well. Since then: the race stays up after the flag until a button is presse
 - 20 minutes of the cars going round after the flag, on three tracks: the score, hearts, places and times stay as they were.
 - The browser version, in Chrome: a race, and a save that's there after a reload.
 - `tests/landing.py`: the helicopter lands where it was flying to. It used to work the place out again, and the picture jumped if a car had come by.
+- From the feedback on the Picocomputer version: an arrow marked YOU is under your car on the grid until GO! goes. And
+  the barriers of Frostbite and Caldera had teeth like a saw, because there are more shapes than fit; `tools/tracks.py` now draws the
+  nearly level cells level first, on the tracks that need it.
 - `tests/save.py`: a blank SaveKey, one that was written, one from a version that kept laps, a damaged one, records set, not set and cleared, and that nothing else on it changes.
 - The manual's facts, against the code, and its pages by eye.
 

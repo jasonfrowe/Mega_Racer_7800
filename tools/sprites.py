@@ -125,6 +125,30 @@ CAN = """
 .BBBBBB."""
 
 
+YOU = """
+.....BB.....
+....BAAB....
+...BAAAAB...
+..BAAAAAAB..
+..BBBAABBB..
+....BAAB....
+....BBBB....
+BBBBBBBBBBBB
+WBWBWWWBWBWB
+WBWBWBWBWBWB
+WBWBWBWBWBWB
+BWBBWBWBWBWB
+BWBBWBWBWBWB
+BWBBWWWBWWWB
+BBBBBBBBBBBB
+............"""
+
+
+def you():
+    """Points up at the player's car on the grid"""
+    return np.array([[".AWB".index(c) for c in r] for r in YOU.strip("\n").split("\n")])
+
+
 def coin(w):
     p = Pic(16, 16).disc(8, 8, w, A, 6)
     if w > 3:
@@ -237,7 +261,7 @@ def font():
 
 
 FRAMES = [("CAR", cars), ("OIL", lambda: [oil()]), ("WRENCH", lambda: [text_art(WRENCH)]), ("COIN", lambda: [coin(w) for w in (6, 4.4, 2)]),
-          ("CAN", lambda: [text_art(CAN)]), ("SMOKE", lambda: [smoke(k) for k in range(3)]), ("SPARK", lambda: [spark(k) for k in range(2)]),
+          ("CAN", lambda: [text_art(CAN)]), ("YOU", lambda: [you()]), ("SMOKE", lambda: [smoke(k) for k in range(3)]), ("SPARK", lambda: [spark(k) for k in range(2)]),
           ("DOT", lambda: [Pic(8, 16).rect(2, 6, 6, 10, A).done()]), ("BOOM", lambda: [boom(k) for k in range(3)]), ("TORNADO", lambda: [tornado(k) for k in range(2)]), ("HELI", lambda: [heli(k) for k in range(2)]),
           ("GATE", lambda: [gate()]), ("N1", lambda: [word("1", 16, 32)]), ("N2", lambda: [word("2", 24, 32)]), ("N3", lambda: [word("3", 24, 32)]),
           ("GO", lambda: [word("GO!", 48, 32)]), ("MEGA", lambda: [word("MEGA", 104, 32, 8)]), ("RACER", lambda: [word("RACER", 128, 32, 8)])]

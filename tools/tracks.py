@@ -264,7 +264,10 @@ def paint(n, spec, road, path):
     return c
 
 
-def cells_of(c, rgb):
+LEVEL = 8       # px of a cell's 64 that may change to make it level, on a track with too many shapes
+
+
+def cells_of(c, rgb, level_off=False):
     """Each cell's palette (None: any, it's plain ground; -1: empty) and 16 bytes, bottom line first"""
     pal, data = {}, {}
     dist = ((rgb[:, None] - rgb[None]) ** 2).sum(-1)
@@ -288,6 +291,10 @@ def cells_of(c, rgb):
                     if (v != solid).sum() < 7:
                         v = np.full((16, 4), solid)
                         used = {ROAD, GROUND}
+            if p == 0 and level_off:                        # nearly level: level. One that slopes a line, drawn over and over, makes a saw
+                level = np.array([np.bincount(line).argmax() for line in v])[:, None].repeat(4, 1)
+                if (v != level).sum() <= LEVEL:
+                    v = level
             b = v[:, 0] << 6 | v[:, 1] << 4 | v[:, 2] << 2 | v[:, 3]
             pal[r, x] = None if set(used) <= {ROAD, GROUND} else p
             data[r, x] = bytes(b[::-1].astype(np.uint8))
@@ -433,6 +440,8 @@ def build(n, png=None):
     mini = minimap(road, 2 if spec["theme"] == TRACKS[3]["theme"] else 1)      # black on the snow
     best = None
     for merged in range(0, 400, 10):               # as few cells changed as it takes, for objects of a fair length
+        if merged == 10:
+            pal, data = cells_of(c, real, True)
         less, worst_px = merge(pal, data, merged) if merged else (data, 0)
         spans = spans_of(pal, less)
         for price in (12, 9, 7, 5, 4, 3):
