@@ -294,6 +294,7 @@ free_point
 rescue
     stx cur
     jsr free_point
+put_down                    ; or at point Y, with cur set
     tya
     sec
     sbc r_wp,x
@@ -373,7 +374,9 @@ crash
 out_step
     lda r_out,x
     cmp #OUT_WAIT
-    bne .fly
+    beq .wait
+    jmp .fly
+.wait
     dec r_outl,x
     beq .up
     rts
@@ -395,6 +398,7 @@ out_step
     sta heli
     stx cur
     jsr free_point
+    sty fly_to
     lda T_PH,y
     sta car_hh,x
     lda T_PXL,y             ; a 32nd of the way each frame
@@ -461,7 +465,9 @@ out_step
     sta heli
     lda #60
     sta heli_t
-    jmp rescue
+    stx cur                 ; where it was flying to, even if a car is there by now: a new
+    ldy fly_to              ; place would make the picture jump
+    jmp put_down
 .r
     rts
 

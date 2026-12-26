@@ -15,13 +15,14 @@ python3 tests/race.py                           AI races on all six tracks, head
 python3 tests/flow.py OUT                       every screen, headless, with pictures in OUT (12 s)
 python3 tests/oil.py                            race starts: the oil always leaves a way past (20 s)
 python3 tests/garage.py                         what each step of each upgrade does to the car, and to the rivals (25 s)
+python3 tests/landing.py                        the helicopter puts the car down where it was going (3 s)
 python3 tests/save.py                           the SaveKey, over a dozen runs of the emulator (25 s)
 .venv/bin/python tools/make_gif.py               film docs/mega_racer.gif, for the README and the forums (10 s)
 .venv/bin/python tools/make_manual.py            the manual's pictures and PDF (25 s); --pdf after a change to its text only
 tests/run.sh SCRIPT OUT [SECONDS]               any script for tools/emu/play.lua, headless
 ```
 
-Run all five tests after a change to the code, and look at the pictures: `race.py --out DIR --snaps` takes some too. They need
+Run all six tests after a change to the code, and look at the pictures: `race.py --out DIR --snaps` takes some too. They need
 the a7800 fork in `~/Software/a7800` (`EMU` to change that). macOS has no `timeout`, and a command that reads the
 terminal hangs: give the emulator `< /dev/null`.
 

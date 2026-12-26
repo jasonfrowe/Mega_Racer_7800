@@ -196,6 +196,7 @@ fly_xh      ds 1
 fly_yl      ds 1
 fly_yh      ds 1
 fly_alt     ds 1
+fly_to      ds 1 ; the point of the line it lands at
 heli        ds 1    ; 0 none, 1 comes, 2 holds, 3 leaves
 heli_t      ds 1
 msg_t       ds 1

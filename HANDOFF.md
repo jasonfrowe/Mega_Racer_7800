@@ -31,6 +31,7 @@ very well. Since then: the race stays up after the flag until a button is presse
   And three races lost in a row: two hearts in reserve, one, none, game over.
 - 20 minutes of the cars going round after the flag, on three tracks: the score, hearts, places and times stay as they were.
 - The browser version, in Chrome: a race, and a save that's there after a reload.
+- `tests/landing.py`: the helicopter lands where it was flying to. It used to work the place out again, and the picture jumped if a car had come by.
 - `tests/save.py`: a blank SaveKey, one that was written, one from a version that kept laps, a damaged one, records set, not set and cleared, and that nothing else on it changes.
 - The manual's facts, against the code, and its pages by eye.
 
